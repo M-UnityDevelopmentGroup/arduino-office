@@ -1,7 +1,15 @@
+#include <LiquidCrystal_I2C.h>
 #include <MFRC522.h>
 #define SPEAKER_PIN 9
 #define POTENTIOMETER_PIN A1
 #define RFID_SS_PIN 5
+LiquidCrystal_I2C lcd(0x27,16,2);
+
+
+uint8_t mun[8]  = {0x1F,0x10,0x12,0x14,0x14,0x12,0x10,0x1F};
+uint8_t ity[8]  = {0x1F,0x01,0x09,0x01,0x01,0x9,0x01,0x1F};
+
+
 int ledPin1 = 2;
 int ledPin2 = 3;
 int ledPin3 = 4;
@@ -37,6 +45,18 @@ void playMorseCode() {
 void setup() {
   Serial.begin(9600);
   SPI.begin();
+  lcd.init();
+  lcd.backlight();
+
+  lcd.createChar(0, mun);
+  lcd.createChar(1, ity);
+  lcd.home();
+  lcd.setCursor(0, 1);
+  lcd.write(0);
+  lcd.write(1);
+  lcd.setCursor(3,0);
+  lcd.print("Hello, world!");
+  
   rfid.PCD_Init();
   pinMode(SPEAKER_PIN, OUTPUT);
   pinMode(POTENTIOMETER_PIN, INPUT);
