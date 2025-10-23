@@ -4,6 +4,7 @@ using UnityEngine;
 using Game.Input; 
 using DG.Tweening; 
 using Unity.Burst;
+using UnityEngine.UI;
 [BurstCompile]
 public class Dial : MonoBehaviour
 {
@@ -11,6 +12,8 @@ public class Dial : MonoBehaviour
     [SerializeField] private TMP_Text LabelText;
     [SerializeField] private AudioClip ButtonSound;
     [SerializeField] private AudioSource AudioSource;
+    [SerializeField] private GameObject RotateSurface;
+    [SerializeField] private Button RotateButton;
     [SerializeField] private Dialogs.Part DialogPart;
     [SerializeField] private TextAsset JsonFile;
     public TextAsset JsonFileF { set => JsonFile = value; }
@@ -23,6 +26,8 @@ public class Dial : MonoBehaviour
         DialogPart = Dialogs.CreateFromJSON(JsonFile.text);
         DialogText.text = null;
         LabelText.text = DialogPart.Label;
+        RotateButton.interactable = false;
+        RotateSurface.SetActive(false);
         yield return new WaitForSeconds(0.5f);
         foreach (string TextPart in DialogPart.Texts)
         {
@@ -37,6 +42,8 @@ public class Dial : MonoBehaviour
             AudioSource.PlayOneShot(ButtonSound);
         }
         IsEnded = true;
+        RotateButton.interactable = true;
+        RotateSurface.SetActive(true);
         DialogText.text = null;
         GetComponent<RectTransform>().DOSizeDelta(new Vector2(GetComponent<RectTransform>().sizeDelta.x, -5), 0.75f).SetEase(Ease.InOutCubic).OnComplete(() => { gameObject.SetActive(false); });
     }
