@@ -10,7 +10,7 @@ namespace Game.Input
         public static event Action<InputActionMap> OnMapChanged;
         private static MainInputAction input;
         public static InputAction Interact => input.Player.Interact;
-        public static InputAction Pointer => input.UI.Point;
+        public static InputAction Pointer => input.Player.Point;
         public static InputAction Click => input.Mouse.Click;
         public static InputAction DialogNextPhrase => input.Dialog.DialogNextPhrase;
         public static InputActionMap Player => input.Player;
@@ -36,16 +36,8 @@ namespace Game.Input
         }
         private void Update()
         {
-            MoveAxis.x = ZeroOneRound(Mathf.Lerp(MoveAxis.x, Mathf.Clamp(input.Player.Move.ReadValue<Vector2>().x + CustomMoveAxis.x, -1, 1), 5 * Time.deltaTime));
-            MoveAxis.y = ZeroOneRound(Mathf.Lerp(MoveAxis.y, Mathf.Clamp(input.Player.Move.ReadValue<Vector2>().y + CustomMoveAxis.y, -1, 1), 5 * Time.deltaTime));
-        }
-        private float ZeroOneRound(float value)
-        {
-            if (Math.Abs(value) <= 0.01)
-                return 0;
-            else if (Math.Abs(value) >= 0.99)
-                return Math.Sign(value);
-            return value;
+            MoveAxis.x = Mathf.Lerp(MoveAxis.x, Mathf.Clamp(input.Player.Move.ReadValue<Vector2>().x + CustomMoveAxis.x, -1, 1), 5 * Time.deltaTime);
+            MoveAxis.y = Mathf.Lerp(MoveAxis.y, Mathf.Clamp(input.Player.Move.ReadValue<Vector2>().y + CustomMoveAxis.y, -1, 1), 5 * Time.deltaTime);
         }
         public static void ToggleActionMap(InputActionMap map)
         {
