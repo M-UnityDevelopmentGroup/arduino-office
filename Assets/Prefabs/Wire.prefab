@@ -11,7 +11,6 @@ GameObject:
   - component: {fileID: 5164612764764442098}
   - component: {fileID: 3585106988878118349}
   - component: {fileID: 7912513347251642529}
-  - component: {fileID: 4094066877446416672}
   m_Layer: 7
   m_Name: Wire
   m_TagString: Untagged
@@ -41,7 +40,7 @@ SpriteShapeRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6456716966612191531}
-  m_Enabled: 0
+  m_Enabled: 1
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 0
@@ -79,9 +78,9 @@ SpriteShapeRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 1606111531
-  m_SortingLayer: 2
-  m_SortingOrder: 0
+  m_SortingLayerID: 354506847
+  m_SortingLayer: 1
+  m_SortingOrder: 20
   m_Color: {r: 1, g: 0, b: 0, a: 1}
   m_MaskInteraction: 0
   m_ShapeTexture: {fileID: 2800000, guid: b281b91a70a624a0da1c43adc1c30c7b, type: 3}
@@ -96,8 +95,8 @@ SpriteShapeRenderer:
   - {fileID: 21300000, guid: 608e61deb05c54660bebf5a4dd2ee02d, type: 3}
   - {fileID: 21300000, guid: 608e61deb05c54660bebf5a4dd2ee02d, type: 3}
   m_LocalAABB:
-    m_Center: {x: 1.4665452, y: 1.3744429, z: 0}
-    m_Extent: {x: 1.2874415, y: 1.3108072, z: 0}
+    m_Center: {x: 0.9999999, y: 0.5, z: 0}
+    m_Extent: {x: 1, y: 0.75, z: 0}
   m_SpriteSortPoint: 0
 --- !u!114 &7912513347251642529
 MonoBehaviour:
@@ -153,19 +152,3 @@ MonoBehaviour:
   m_Modifiers: []
   m_ColliderSegment: []
   m_ShadowSegment: []
---- !u!114 &4094066877446416672
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6456716966612191531}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 60a9c49cd62510e2c879fdd0dbab791e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: '::'
-  _currentCamera: {fileID: 0}
-  scale: 108
-  near: 8.75
-  _firstPoint: {fileID: 0}

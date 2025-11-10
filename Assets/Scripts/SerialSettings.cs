@@ -1,0 +1,38 @@
+using UnityEngine;
+using System.IO.Ports;
+using System.Collections.Generic;
+using TMPro;
+
+public class SerialSettings : MonoBehaviour
+{
+    [SerializeField] private List<string> availablePorts;
+    [SerializeField] private TMP_Dropdown portDropdown;
+    private SerialController _serialController;
+    private SerialPort _com;
+    public void SetPortName(int portName)
+    {
+        _serialController.enabled = false;
+        _serialController.portName = availablePorts[portName];
+        _serialController.enabled = true;
+    }
+    void Start()
+    {
+        _serialController = GetComponent<SerialController>();
+        _com = new SerialPort();
+        _com.BaudRate = 9600;
+        foreach (string s in SerialPort.GetPortNames())
+        {
+            _com.Close();
+            _com.PortName = s;
+            try
+            {
+                _com.Open();
+                availablePorts.Add(s);
+            }
+            catch {}
+        }
+        _serialController.portName = availablePorts[0];
+        portDropdown.AddOptions(availablePorts);
+        portDropdown = null;
+    }
+}

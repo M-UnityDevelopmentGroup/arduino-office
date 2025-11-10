@@ -6,7 +6,7 @@ public class WirePoint : MonoBehaviour
     [SerializeField] private GameObject wirePrefab;
     [SerializeField] private Transform wireParent;
     [SerializeField] private Transform secondWireParent;
-    private wire wire;
+    private Wire wire;
 
     private void Start()
     {
@@ -17,17 +17,15 @@ public class WirePoint : MonoBehaviour
     }
     public void CreateWire(Transform point)
     {
-        print(wireParent.GetComponentInChildren<wire>());
-        if (wireParent.GetComponentInChildren<wire>() != null)
+        if (wireParent.GetComponentInChildren<Wire>() != null)
         {
-            wireParent.GetComponentInChildren<wire>().Enable(false);
-            wireParent.GetComponentInChildren<wire>().transform.parent = secondWireParent;
+            wireParent.GetComponentInChildren<Wire>().Enable(false);
+            wireParent.GetComponentInChildren<Wire>().transform.SetParent(secondWireParent);
             return;
         }
-
-        wire = Instantiate(wirePrefab,wireParent).GetComponent<wire>();
-        wire._firstPoint = point;
-        //wire.transform.position = Vector3.forward;
+        wire = Instantiate(wirePrefab, wireParent).GetComponent<Wire>();
+        wire.firstPoint = point;
+        wire.transform.position = Vector3.forward;
         wire.Init();
         wire.Enable(true);
     }

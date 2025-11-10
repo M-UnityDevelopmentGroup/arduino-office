@@ -12,14 +12,13 @@ public class Dial : MonoBehaviour
     [SerializeField] private TMP_Text LabelText;
     [SerializeField] private AudioClip ButtonSound;
     [SerializeField] private AudioSource AudioSource;
-    [SerializeField] private GameObject RotateSurface;
     [SerializeField] private Button RotateButton;
-    [SerializeField] private Dialogs.Part DialogPart;
     [SerializeField] private TextAsset JsonFile;
+    private Dialogs.Part DialogPart;
     public TextAsset JsonFileF { set => JsonFile = value; }
     [SerializeField] private AudioClip[] TextSound;
     public AudioClip[] TextSoundF { set => TextSound = value; }
-    private bool IsEnded = false;
+    private bool IsEnded;
     public bool IsEndedF { get => IsEnded; set => IsEnded = value; }
     public IEnumerator Dialog()
     {
@@ -27,7 +26,6 @@ public class Dial : MonoBehaviour
         DialogText.text = null;
         LabelText.text = DialogPart.Label;
         RotateButton.interactable = false;
-        RotateSurface.SetActive(false);
         yield return new WaitForSeconds(0.5f);
         foreach (string TextPart in DialogPart.Texts)
         {
@@ -43,7 +41,6 @@ public class Dial : MonoBehaviour
         }
         IsEnded = true;
         RotateButton.interactable = true;
-        RotateSurface.SetActive(true);
         DialogText.text = null;
         GetComponent<RectTransform>().DOSizeDelta(new Vector2(GetComponent<RectTransform>().sizeDelta.x, -5), 0.75f).SetEase(Ease.InOutCubic).OnComplete(() => { gameObject.SetActive(false); });
     }

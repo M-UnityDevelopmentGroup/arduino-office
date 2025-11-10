@@ -1118,6 +1118,17 @@
                     "action": "DialogNextPhrase",
                     "isComposite": false,
                     "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "478d97b2-9fb9-47aa-a912-310cf13dd559",
+                    "path": "<Mouse>/leftButton",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "DialogNextPhrase",
+                    "isComposite": false,
+                    "isPartOfComposite": false
                 }
             ]
         }
