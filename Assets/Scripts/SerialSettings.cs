@@ -18,6 +18,7 @@ public class SerialSettings : MonoBehaviour
     void Start()
     {
         _serialController = GetComponent<SerialController>();
+        _serialController.enabled = false;
         _com = new SerialPort();
         _com.BaudRate = 9600;
         foreach (string s in SerialPort.GetPortNames())
@@ -31,7 +32,17 @@ public class SerialSettings : MonoBehaviour
             }
             catch {}
         }
-        _serialController.portName = availablePorts[0];
+
+        if (availablePorts.Count.Equals(0))
+        {
+            availablePorts.Add("NONE");
+        }
+        else
+        {
+            _serialController.portName = availablePorts[0];
+            _serialController.enabled = true;
+        }
+
         portDropdown.AddOptions(availablePorts);
         portDropdown = null;
     }

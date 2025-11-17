@@ -30,16 +30,14 @@ public class SafeLock : MonoBehaviour
             CheckStep();
         }
     }
-    public void CheckStep()
+    private void CheckStep()
     {
         if (Step < Combination.Length && Combination[Step].Equals(CurrentStep))
         {
-            //Debug.Log($"Completed step {Step+1}");
             Source.PlayOneShot(Click);
             Step++;
             if (Step >= Combination.Length)
             {
-                //infoText.text = "Good j*b!";
                 GameHandler.IsEnded = true;
                 ArduinoShutdown();
             }
@@ -51,12 +49,11 @@ public class SafeLock : MonoBehaviour
         UpdateInfoText();
         CurrentRotation = Mathf.Round(angle * 18);
         safeLock.DOLocalRotate(new Vector3(0, 0, CurrentRotation), 0.1f);
-        //safeLock.localEulerAngles = new Vector3(0, 0, CurrentRotation);
         UpdateInfoText();
     }
     private void UpdateInfoText()
     {
         infoText.text = $"Steps Completed: {Step}";
     }
-    public void ArduinoShutdown() => Arduino.ClearQueue();
+    private void ArduinoShutdown() => Arduino.ClearQueue();
 }

@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 3232331986572179157}
   - component: {fileID: 1041196744110157099}
   - component: {fileID: 7617592239195795189}
+  - component: {fileID: 1516983604861797190}
   m_Layer: 0
   m_Name: About
   m_TagString: Untagged
@@ -119,7 +120,34 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1041196744110157099}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1516983604861797190}
+        m_TargetAssemblyTypeName: InfoHandler, Assembly-CSharp
+        m_MethodName: ShowInfoPanel
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+--- !u!114 &1516983604861797190
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3958318137765645245}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 16e2aa9ccfbc8c2229310608ae65c84a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InfoHandler
+  infoTitle: "RFID \u0421\u043A\u0430\u043D\u0435\u0440"
+  infoDescription: Whaaaat?
+  infoModel: {fileID: 7484403567112716172, guid: 6985ffa4419cb9396bdb7138700233cc, type: 3}
 --- !u!1 &6325149579734125940
 GameObject:
   m_ObjectHideFlags: 0
@@ -186,7 +214,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 3286163911610860551, guid: 4e6b677bc0209a554bd0235900851448, type: 3}
+  m_Sprite: {fileID: 21300000, guid: afbc17f7925ce53f285c6d97f8715d98, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1

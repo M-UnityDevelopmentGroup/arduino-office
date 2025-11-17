@@ -45,4 +45,6 @@ using MiniGames;
         yield return new WaitUntil(() => SceneManager.loadedSceneCount.Equals(1));
         yield return new WaitForSeconds(1);
     }
+
+
 }

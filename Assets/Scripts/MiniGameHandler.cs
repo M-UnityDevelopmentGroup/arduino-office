@@ -4,6 +4,8 @@ using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+
 public class MiniGameHandler : MonoBehaviour
 {
     [SerializeField] private CanvasGroup CanvasGroup;
@@ -11,6 +13,8 @@ public class MiniGameHandler : MonoBehaviour
     [SerializeField] private string[] SchemeNames;
     [SerializeField] private TMP_Text SchemeNameText;
     [SerializeField] private DarkDirector Dark;
+    [SerializeField] private GameObject returnButton;
+    [SerializeField] private GameObject doneButton;
     private MiniGamesTypes CurrentCHID;
     private string CurrentPuzzle;
     public bool IsEnded;
@@ -68,6 +72,7 @@ public class MiniGameHandler : MonoBehaviour
     {
         Dark.Dark();
         yield return new WaitForSeconds(1);
+        returnButton.SetActive(true);
         CanvasGroup.blocksRaycasts = false;
         CanvasGroup.interactable = false;
         Dark.UnDark();
@@ -76,5 +81,20 @@ public class MiniGameHandler : MonoBehaviour
     public void UnLoadGame()
     {
         SceneManager.UnloadSceneAsync(CurrentPuzzle);
+    }
+
+    public void ReturnToSchemeMenu()
+    {
+        StartCoroutine(Return());
+    }
+    public IEnumerator Return()
+    {
+        Dark.Dark();
+        yield return new WaitForSeconds(1);
+        CanvasGroup.blocksRaycasts = true;
+        CanvasGroup.interactable = true;
+        returnButton.SetActive(false);
+        Dark.UnDark();
+        UnLoadGame();
     }
 }
