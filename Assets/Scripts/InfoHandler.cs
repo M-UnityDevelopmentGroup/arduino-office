@@ -3,9 +3,16 @@ using UnityEngine;
 public class InfoHandler : MonoBehaviour
 {
     private InfoPanel _infoPanel;
-    [SerializeField] private string infoTitle;
-    [SerializeField] private string infoDescription;
-    [SerializeField] private GameObject infoModel;
+
+    [SerializeField]
+    private string infoTitle;
+
+    [SerializeField]
+    [TextArea(3, 10)]
+    private string infoDescription;
+
+    [SerializeField]
+    private GameObject infoModel;
 
     private void Awake()
     {

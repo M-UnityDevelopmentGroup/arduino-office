@@ -1,37 +1,51 @@
 using System.Collections;
-using UnityEngine;
 using Game.Input;
 using Unity.Burst;
+using UnityEngine;
 using UnityEngine.Events;
-[BurstCompile] public class NPCDirector : MonoBehaviour, IItem
+
+[BurstCompile]
+public class NPCDirector : MonoBehaviour, IItem
 {
-    [SerializeField] private GameObject Camera;
-    [SerializeField] private UnityEvent OnDialogEnd;
-    [SerializeField] private bool TriggerOnClick = true;
+    [SerializeField]
+    private GameObject Camera;
+
+    [SerializeField]
+    private UnityEvent OnDialogEnd;
+
+    [SerializeField]
+    private bool TriggerOnClick = true;
     private DialGiver DialGiver;
     private Collider NPCCollider;
+    private RoomsController Room;
+
     private void Start()
     {
         DialGiver = GetComponent<DialGiver>();
         NPCCollider = GetComponent<Collider>();
+        Room = FindFirstObjectByType<RoomsController>();
     }
+
     public void InteractWithItem()
     {
-        if (TriggerOnClick) StartCoroutine(Dialog());
+        if (TriggerOnClick)
+            StartCoroutine(Dialog());
     }
-    public void ManualInteractWithItem()
-    {
-        StartCoroutine(Dialog());
-    }
+
+    public void ManualInteractWithItem() => StartCoroutine(Dialog());
+
     public IEnumerator Dialog()
     {
+        Room.SetRoomRotation(false);
         Camera.SetActive(true);
-        if (!NPCCollider.Equals(null)) NPCCollider.enabled = false;
+        if (!NPCCollider.Equals(null))
+            NPCCollider.enabled = false;
         InputHandler.ToggleActionMap(InputHandler.Dialog);
         yield return new WaitForSeconds(1);
         yield return StartCoroutine(DialGiver.StartDialAndWaitUntilEnd());
         Camera.SetActive(false);
-        if (!NPCCollider.Equals(null)) NPCCollider.enabled = true;
+        if (!NPCCollider.Equals(null))
+            NPCCollider.enabled = true;
         InputHandler.ToggleActionMap(InputHandler.Player);
         OnDialogEnd.Invoke();
     }

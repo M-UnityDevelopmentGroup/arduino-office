@@ -7,15 +7,6 @@
       "dependencies": {},
       "hash": "d5c6de9a8308cca0732946505fb71d17e1bb6930"
     },
-    "com.maligan.unity-zed": {
-      "version": "https://github.com/maligan/unity-zed.git",
-      "depth": 0,
-      "source": "git",
-      "dependencies": {
-        "com.unity.ide.visualstudio": "2.0.20"
-      },
-      "hash": "25f1b97fedb6cf7b4b566c4a83ec8311b68d3e82"
-    },
     "com.unity.2d.common": {
       "version": "11.0.1",
       "depth": 1,
@@ -142,6 +133,13 @@
       "source": "registry",
       "dependencies": {},
       "url": "https://packages.unity.com"
+    },
+    "com.unity.nvim": {
+      "version": "https://github.com/FREEZX/com.unity.nvim.git",
+      "depth": 0,
+      "source": "git",
+      "dependencies": {},
+      "hash": "8bf67297d965e932ce0043c7d1c5e4de18825687"
     },
     "com.unity.render-pipelines.core": {
       "version": "17.2.0",

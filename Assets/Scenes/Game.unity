@@ -8209,7 +8209,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 655773441}
-        m_TargetAssemblyTypeName: RoomManager, Assembly-CSharp
+        m_TargetAssemblyTypeName: RoomsController, Assembly-CSharp
         m_MethodName: RotateRoom
         m_Mode: 1
         m_Arguments:
@@ -8218,7 +8218,7 @@ MonoBehaviour:
           m_IntArgument: 180
           m_FloatArgument: 0
           m_StringArgument: 
-          m_BoolArgument: 0
+          m_BoolArgument: 1
         m_CallState: 2
 --- !u!114 &1025060476
 MonoBehaviour:

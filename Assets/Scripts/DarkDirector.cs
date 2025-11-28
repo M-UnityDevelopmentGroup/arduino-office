@@ -1,5 +1,5 @@
-using UnityEngine; 
-using DG.Tweening; 
+using UnityEngine;
+using DG.Tweening;
 using Unity.Burst;
 using UnityEngine.UI;
 [BurstCompile] public class DarkDirector : MonoBehaviour, IDarkDirector
@@ -11,7 +11,7 @@ using UnityEngine.UI;
     private void Awake()
     {
         SpriteDark = GetComponent<Image>();
-        if(IsDarkOnAwake) SpriteDark.color = Startcolor; UnDark();  
+        if(IsDarkOnAwake) SpriteDark.color = Startcolor; UnDark();
     }
     public void Dark() => SpriteDark.DOColor(Startcolor,0.5f).SetEase(Ease.InOutCubic);
     public void UnDark() => SpriteDark.DOColor(Endcolor,0.5f).SetEase(Ease.InOutCubic);

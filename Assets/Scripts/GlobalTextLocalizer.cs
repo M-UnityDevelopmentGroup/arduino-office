@@ -1,6 +1,7 @@
-using UnityEngine;
-using TMPro;
 using System;
+using TMPro;
+using UnityEngine;
+
 [Serializable]
 public struct TextLocale
 {
@@ -8,13 +9,19 @@ public struct TextLocale
     public string TextEN;
     public string TextRU;
 }
+
 public class GlobalTextLocalizer : MonoBehaviour
 {
-    [SerializeField] private TextLocale[] TextLocales;
+    [SerializeField]
+    private TextLocale[] TextLocales;
+
     private void Awake() => UpdateLocale();
+
     public void UpdateLocale()
-    { 
-        foreach (TextLocale Locale in TextLocales) 
-            Locale.TextToLocalize.text = PlayerPrefs.GetInt("Language", 0).Equals(1) ? Locale.TextRU : Locale.TextEN; 
+    {
+        foreach (TextLocale Locale in TextLocales)
+            Locale.TextToLocalize.text = PlayerPrefs.GetInt("Language", 0).Equals(1)
+                ? Locale.TextRU
+                : Locale.TextEN;
     }
 }
