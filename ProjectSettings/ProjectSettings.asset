@@ -41,7 +41,7 @@ PlayerSettings:
     height: 1
   m_SplashScreenLogos:
   - logo: {fileID: 21300000, guid: adfe374933dadd242a9a321957b54b2c, type: 3}
-    duration: 2
+    duration: 3
   - logo: {fileID: 21300000, guid: 3eccbef1f60dde04898a0629b2fb0789, type: 3}
     duration: 2
   m_VirtualRealitySplashScreen: {fileID: 0}

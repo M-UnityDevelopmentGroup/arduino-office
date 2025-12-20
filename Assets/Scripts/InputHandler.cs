@@ -1,11 +1,13 @@
 using System;
-using UnityEngine;
-using UnityEngine.InputSystem;
 using Unity.Burst;
+using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
+
 namespace Game.Input
 {
-    [BurstCompile] public class InputHandler : MonoBehaviour
+    [BurstCompile]
+    public class InputHandler : MonoBehaviour
     {
         public static event Action<InputActionMap> OnMapChanged;
         private static MainInputAction input;
@@ -18,9 +20,12 @@ namespace Game.Input
         public static InputAction DialogEscape => input.Dialog.Escape;
         public static Vector2 MoveAxis;
         public static Vector2 CustomMoveAxis;
+
         private void Awake()
         {
-            InputHandler[] ExistingObjects = FindObjectsByType<InputHandler>(FindObjectsSortMode.None);
+            InputHandler[] ExistingObjects = FindObjectsByType<InputHandler>(
+                FindObjectsSortMode.None
+            );
             foreach (InputHandler obj in ExistingObjects)
             {
                 if (obj != this)
@@ -29,19 +34,30 @@ namespace Game.Input
                     return;
                 }
             }
-            DontDestroyOnLoad(gameObject);
             GetComponent<EventSystem>().enabled = true;
+            DontDestroyOnLoad(gameObject);
             input = new MainInputAction();
             ToggleActionMap(input.Player);
         }
+
         private void Update()
         {
-            MoveAxis.x = Mathf.Lerp(MoveAxis.x, Mathf.Clamp(input.Player.Move.ReadValue<Vector2>().x + CustomMoveAxis.x, -1, 1), 5 * Time.deltaTime);
-            MoveAxis.y = Mathf.Lerp(MoveAxis.y, Mathf.Clamp(input.Player.Move.ReadValue<Vector2>().y + CustomMoveAxis.y, -1, 1), 5 * Time.deltaTime);
+            MoveAxis.x = Mathf.Lerp(
+                MoveAxis.x,
+                Mathf.Clamp(input.Player.Move.ReadValue<Vector2>().x + CustomMoveAxis.x, -1, 1),
+                5 * Time.deltaTime
+            );
+            MoveAxis.y = Mathf.Lerp(
+                MoveAxis.y,
+                Mathf.Clamp(input.Player.Move.ReadValue<Vector2>().y + CustomMoveAxis.y, -1, 1),
+                5 * Time.deltaTime
+            );
         }
+
         public static void ToggleActionMap(InputActionMap map)
         {
-            if (map.enabled) return;
+            if (map.enabled)
+                return;
             input.Disable();
             map.Enable();
             OnMapChanged?.Invoke(map);

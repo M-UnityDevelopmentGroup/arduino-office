@@ -1,16 +1,21 @@
-using UnityEngine;
 using TMPro;
+using UnityEngine;
+
 public class DoorLock : MonoBehaviour
 {
-    [SerializeField] private TMP_Text infoText;
+    [SerializeField]
+    private TMP_Text infoText;
+
     private MiniGameHandler GameHandler;
     private SerialController Arduino;
+
     private void Awake()
     {
         GameHandler = FindFirstObjectByType<MiniGameHandler>();
         Arduino = FindFirstObjectByType<SerialController>();
         Arduino.SetTearDownFunction(ArduinoShutdown);
     }
+
     private void Update()
     {
         if (GameHandler.IsEnded)
@@ -24,6 +29,7 @@ public class DoorLock : MonoBehaviour
             CheckStep(result);
         }
     }
+
     public void CheckStep(int result)
     {
         if (result.Equals(1))
@@ -32,5 +38,6 @@ public class DoorLock : MonoBehaviour
             GameHandler.IsEnded = true;
         }
     }
+
     public void ArduinoShutdown() => Arduino.ClearQueue();
 }

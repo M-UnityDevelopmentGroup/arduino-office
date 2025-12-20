@@ -1,19 +1,30 @@
+using DG.Tweening;
+using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using TMPro;
+
 public class MorseCodePuzzle : MonoBehaviour
 {
-    [SerializeField] private TMP_Text inputText;
-    [SerializeField] private TMP_Text resultText;
-    [SerializeField] private InputAction morseInput;
+    [SerializeField]
+    private TMP_Text inputText;
+
+    [SerializeField]
+    private TMP_Text resultText;
+
+    [SerializeField]
+    private InputAction morseInput;
+
+    [SerializeField]
+    private string correctSequence;
+
     private SerialController Arduino;
     private bool isHolding = false;
     private float pressTime = 0f;
-    private const float holdThreshold = 0.5f; 
+    private const float holdThreshold = 0.5f;
     private string inputSequence;
     private MiniGameHandler GameHandler;
-    [SerializeField] private string correctSequence;
     private bool gameActive = false;
+
     private void Awake()
     {
         GameHandler = FindFirstObjectByType<MiniGameHandler>();
@@ -23,9 +34,10 @@ public class MorseCodePuzzle : MonoBehaviour
         morseInput.performed += ctx => StartPress();
         morseInput.canceled += ctx => EndPress();
         morseInput.Enable();
+        //StartGame();
     }
 
-    public void StartGame()
+    public void Start()
     {
         gameActive = true;
         inputSequence = null;
@@ -47,7 +59,7 @@ public class MorseCodePuzzle : MonoBehaviour
         if (!isHolding && gameActive)
         {
             isHolding = true;
-            pressTime = 0f; 
+            pressTime = 0f;
         }
     }
 
@@ -58,36 +70,35 @@ public class MorseCodePuzzle : MonoBehaviour
             isHolding = false;
             if (pressTime >= holdThreshold)
             {
-                inputSequence += "-"; 
+                inputSequence += "-";
             }
             else
             {
                 inputSequence += ".";
             }
-            print(inputSequence);
-            inputText.text = inputSequence; 
+            //print(inputSequence);
+            inputText.text = inputSequence;
             if (inputSequence.Length >= correctSequence.Length)
             {
                 CheckSequence();
             }
         }
     }
+
     private void CheckSequence()
     {
         if (inputSequence.Equals(correctSequence))
         {
             resultText.text = "Правильная последовательность";
             gameActive = false;
-            GameHandler.IsEnded=true;
+            GameHandler.IsEnded = true;
         }
         else
         {
             resultText.text = "Неверная последовательность";
-            inputSequence = ""; 
-            inputText.text = ""; 
+            resultText.transform.DOShakePosition(2, 5, 10);
+            inputSequence = "";
+            inputText.text = "";
         }
     }
 }
-
-
-

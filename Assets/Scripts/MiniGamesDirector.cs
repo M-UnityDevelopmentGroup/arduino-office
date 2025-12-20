@@ -1,21 +1,32 @@
 using System.Collections;
-using UnityEngine;
 using Game.Input;
-using Unity.Burst;
-using UnityEngine.SceneManagement;
 using MiniGames;
-[BurstCompile] public class MiniGamesDirector : MonoBehaviour
+using Unity.Burst;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+[BurstCompile]
+public class MiniGamesDirector : MonoBehaviour
 {
-    [SerializeField] private GameObject Camera;
-    [SerializeField] private MiniGamesTypes CHID;
-    [SerializeField] private bool CanInteractOnlyOnce;
+    [SerializeField]
+    private GameObject Camera;
+
+    [SerializeField]
+    private MiniGamesTypes CHID;
+
+    [SerializeField]
+    private bool CanInteractOnlyOnce;
     private DialGiver DialGiver;
-    [SerializeField] private DarkAnimationDirector Dark;
+
+    [SerializeField]
+    private DarkAnimationDirector Dark;
     private MiniGameHandler Handler;
+
     private void Start()
     {
         DialGiver = GetComponent<DialGiver>();
     }
+
     public IEnumerator Dialog()
     {
         Camera.SetActive(true);
@@ -24,9 +35,10 @@ using MiniGames;
         yield return StartCoroutine(DialGiver.StartDialAndWaitUntilEnd());
         yield return StartCoroutine(LoadGame());
         Camera.SetActive(false);
-        PlayerPrefs.SetInt("MiniGames", PlayerPrefs.GetInt("MiniGames",0)+1);
+        PlayerPrefs.SetInt("MiniGames", PlayerPrefs.GetInt("MiniGames", 0) + 1);
         InputHandler.ToggleActionMap(InputHandler.Player);
     }
+
     public IEnumerator LoadGame()
     {
         Dark.Dark();
@@ -45,6 +57,4 @@ using MiniGames;
         yield return new WaitUntil(() => SceneManager.loadedSceneCount.Equals(1));
         yield return new WaitForSeconds(1);
     }
-
-
 }

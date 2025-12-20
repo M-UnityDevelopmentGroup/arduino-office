@@ -1,18 +1,28 @@
-using UnityEngine;
-using TMPro;
 using DG.Tweening;
+using TMPro;
+using UnityEngine;
+
 public class SafeLock : MonoBehaviour
 {
-    [SerializeField] private Transform safeLock;
-    [SerializeField] private TMP_Text infoText;
-    [SerializeField] private AudioClip Click;
-    [SerializeField] private int[] Combination;
+    [SerializeField]
+    private Transform safeLock;
+
+    [SerializeField]
+    private TMP_Text infoText;
+
+    [SerializeField]
+    private AudioClip Click;
+
+    [SerializeField]
+    private int[] Combination;
+
     private float CurrentRotation;
     private int CurrentStep;
     private int Step;
     private MiniGameHandler GameHandler;
     private SerialController Arduino;
     private AudioSource Source;
+
     private void Awake()
     {
         GameHandler = FindFirstObjectByType<MiniGameHandler>();
@@ -20,6 +30,7 @@ public class SafeLock : MonoBehaviour
         Source = FindFirstObjectByType<AudioSource>();
         Arduino.SetTearDownFunction(ArduinoShutdown);
     }
+
     private void Update()
     {
         Arduino.SendSerialMessage("P:20");
@@ -30,6 +41,7 @@ public class SafeLock : MonoBehaviour
             CheckStep();
         }
     }
+
     private void CheckStep()
     {
         if (Step < Combination.Length && Combination[Step].Equals(CurrentStep))
@@ -43,17 +55,21 @@ public class SafeLock : MonoBehaviour
             }
         }
     }
+
     private void Rotate(float angle)
     {
-        if (GameHandler.IsEnded || angle.Equals(CurrentRotation)) return;
+        if (GameHandler.IsEnded || angle.Equals(CurrentRotation))
+            return;
         UpdateInfoText();
         CurrentRotation = Mathf.Round(angle * 18);
         safeLock.DOLocalRotate(new Vector3(0, 0, CurrentRotation), 0.1f);
         UpdateInfoText();
     }
+
     private void UpdateInfoText()
     {
         infoText.text = $"Steps Completed: {Step}";
     }
+
     private void ArduinoShutdown() => Arduino.ClearQueue();
 }
