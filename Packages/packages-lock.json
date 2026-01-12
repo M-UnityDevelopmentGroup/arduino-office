@@ -7,6 +7,15 @@
       "dependencies": {},
       "hash": "d5c6de9a8308cca0732946505fb71d17e1bb6930"
     },
+    "com.munity.mtps": {
+      "version": "https://github.com/M-UnityGameDevelopmentTeam/com.unity.mtps.git",
+      "depth": 0,
+      "source": "git",
+      "dependencies": {
+        "com.unity.nuget.newtonsoft-json": "3.2.2"
+      },
+      "hash": "fc5a23604c32f06c6fd52eda5b05519e8cc3e2e4"
+    },
     "com.unity.2d.common": {
       "version": "11.0.1",
       "depth": 1,
@@ -130,6 +139,13 @@
     "com.unity.nuget.mono-cecil": {
       "version": "1.11.5",
       "depth": 3,
+      "source": "registry",
+      "dependencies": {},
+      "url": "https://packages.unity.com"
+    },
+    "com.unity.nuget.newtonsoft-json": {
+      "version": "3.2.2",
+      "depth": 0,
       "source": "registry",
       "dependencies": {},
       "url": "https://packages.unity.com"

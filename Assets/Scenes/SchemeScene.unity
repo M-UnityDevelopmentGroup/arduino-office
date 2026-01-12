@@ -204,6 +204,7 @@ GameObject:
   - component: {fileID: 63587569}
   - component: {fileID: 63587571}
   - component: {fileID: 63587570}
+  - component: {fileID: 63587572}
   m_Layer: 7
   m_Name: Done
   m_TagString: Untagged
@@ -329,6 +330,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 63587568}
   m_CullTransparentMesh: 1
+--- !u!114 &63587572
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 63587568}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e620f6c2ab69c4843b65fd80ce438c00, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: MTPS::MTPS.TextPackTMPClient
+  Key: 
 --- !u!1 &85608168
 GameObject:
   m_ObjectHideFlags: 0
@@ -490,6 +504,7 @@ GameObject:
   - component: {fileID: 157759408}
   - component: {fileID: 157759410}
   - component: {fileID: 157759409}
+  - component: {fileID: 157759411}
   m_Layer: 7
   m_Name: SchemeName
   m_TagString: Untagged
@@ -615,6 +630,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 157759407}
   m_CullTransparentMesh: 1
+--- !u!114 &157759411
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 157759407}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e620f6c2ab69c4843b65fd80ce438c00, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: MTPS::MTPS.TextPackTMPClient
+  Key: 
 --- !u!1 &330585543
 GameObject:
   m_ObjectHideFlags: 0
@@ -1805,6 +1833,7 @@ GameObject:
   - component: {fileID: 1332031239}
   - component: {fileID: 1332031241}
   - component: {fileID: 1332031240}
+  - component: {fileID: 1332031242}
   m_Layer: 7
   m_Name: SchemeName
   m_TagString: Untagged
@@ -1930,6 +1959,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1332031238}
   m_CullTransparentMesh: 1
+--- !u!114 &1332031242
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1332031238}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e620f6c2ab69c4843b65fd80ce438c00, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: MTPS::MTPS.TextPackTMPClient
+  Key: 
 --- !u!1 &1388910301
 GameObject:
   m_ObjectHideFlags: 0
@@ -2261,6 +2303,7 @@ GameObject:
   - component: {fileID: 1858950211}
   - component: {fileID: 1858950213}
   - component: {fileID: 1858950212}
+  - component: {fileID: 1858950214}
   m_Layer: 7
   m_Name: Description
   m_TagString: Untagged
@@ -2394,6 +2437,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1858950210}
   m_CullTransparentMesh: 1
+--- !u!114 &1858950214
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1858950210}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e620f6c2ab69c4843b65fd80ce438c00, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: MTPS::MTPS.TextPackTMPClient
+  Key: 
 --- !u!1 &1916670929
 GameObject:
   m_ObjectHideFlags: 0
@@ -2405,6 +2461,7 @@ GameObject:
   - component: {fileID: 1916670930}
   - component: {fileID: 1916670932}
   - component: {fileID: 1916670931}
+  - component: {fileID: 1916670933}
   m_Layer: 7
   m_Name: SchemeName
   m_TagString: Untagged
@@ -2530,6 +2587,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1916670929}
   m_CullTransparentMesh: 1
+--- !u!114 &1916670933
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1916670929}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e620f6c2ab69c4843b65fd80ce438c00, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: MTPS::MTPS.TextPackTMPClient
+  Key: 
 --- !u!1 &2064689034
 GameObject:
   m_ObjectHideFlags: 0
