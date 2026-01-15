@@ -22,15 +22,29 @@ public class Dial : MonoBehaviour
     private AudioSource AudioSource;
 
     [SerializeField]
+    private float PitchMax = 1.2f;
+    public float PitchMaxF
+    {
+        set => PitchMax = value;
+    }
+
+    [SerializeField]
+    private float PitchMin = 0.8f;
+    public float PitchMinF
+    {
+        set => PitchMin = value;
+    }
+
+    [SerializeField]
     private Button RotateButton;
 
     [SerializeField]
     private TextAsset JsonFile;
-    private Dialogs.Part DialogPart;
     public TextAsset JsonFileF
     {
         set => JsonFile = value;
     }
+    private Dialogs.Part DialogPart;
 
     [SerializeField]
     private AudioClip[] TextSound;
@@ -57,10 +71,10 @@ public class Dial : MonoBehaviour
             DialogText.text = null;
             foreach (char a in TextPart)
             {
-                AudioSource.pitch = Random.Range(0.8f, 1.2f);
+                AudioSource.pitch = Random.Range(PitchMin, PitchMax);
                 AudioSource.PlayOneShot(TextSound[Random.Range(0, TextSound.Length - 1)]);
                 DialogText.text += a;
-                yield return new WaitForSeconds(0.05f);
+                yield return new WaitForSeconds(0.06f);
             }
             yield return new WaitUntil(() => InputHandler.DialogNextPhrase.WasReleasedThisFrame());
             AudioSource.PlayOneShot(ButtonSound);

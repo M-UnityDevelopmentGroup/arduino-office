@@ -1,12 +1,19 @@
 using System;
-using UnityEngine;
 using DG.Tweening;
+using UnityEngine;
 
 public class FadeInCanvas : MonoBehaviour
 {
-    [SerializeField] private bool isFadeOnAwake;
-    [SerializeField] private float delay;
+    [SerializeField]
+    private bool isFadeOnAwake;
+
+    [SerializeField]
+    private bool DisableAfterFade;
+
+    [SerializeField]
+    private float delay;
     private CanvasGroup _canvasGroup;
+
     private void Awake()
     {
         _canvasGroup = GetComponent<CanvasGroup>();
@@ -24,6 +31,11 @@ public class FadeInCanvas : MonoBehaviour
         }
     }
 
-    public void Fade() => _canvasGroup.DOFade(0,0.5f).SetEase(Ease.InOutCubic);
-    public void UnFade() => _canvasGroup.DOFade(1,0.5f).SetEase(Ease.InOutCubic);
+    public void Fade()
+    {
+        _canvasGroup.DOFade(0, 0.5f).SetEase(Ease.InOutCubic).onComplete = () =>
+            gameObject.SetActive(!DisableAfterFade);
+    }
+
+    public void UnFade() => _canvasGroup.DOFade(1, 0.5f).SetEase(Ease.InOutCubic);
 }

@@ -1,6 +1,6 @@
-using MiniGames;
 using System;
 using System.Collections;
+using MiniGames;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -8,13 +8,26 @@ using UnityEngine.UI;
 
 public class MiniGameHandler : MonoBehaviour
 {
-    [SerializeField] private CanvasGroup CanvasGroup;
-    [SerializeField] private GameObject[] Schemes;
-    [SerializeField] private string[] SchemeNames;
-    [SerializeField] private TMP_Text SchemeNameText;
-    [SerializeField] private DarkDirector Dark;
-    [SerializeField] private GameObject returnButton;
-    [SerializeField] private GameObject doneButton;
+    [SerializeField]
+    private CanvasGroup CanvasGroup;
+
+    [SerializeField]
+    private GameObject[] Schemes;
+
+    [SerializeField]
+    private string[] SchemeNames;
+
+    [SerializeField]
+    private TMP_Text SchemeNameText;
+
+    [SerializeField]
+    private DarkDirector Dark;
+
+    [SerializeField]
+    private GameObject returnButton;
+
+    [SerializeField]
+    private GameObject doneButton;
     private MiniGamesTypes CurrentCHID;
     private string CurrentPuzzle;
     public bool IsEnded;
@@ -24,10 +37,13 @@ public class MiniGameHandler : MonoBehaviour
     const string VaultScene = "Puzzle4";
     const string DoorScene = "Puzzle5";
     private GameObject CurrentScheme;
+    private bool busy;
+
     private void Awake()
     {
-        CurrentCHID = (MiniGamesTypes)Enum.Parse(typeof(MiniGamesTypes), PlayerPrefs.GetString("CHID", "NULL"));
-        switch(CurrentCHID)
+        CurrentCHID = (MiniGamesTypes)
+            Enum.Parse(typeof(MiniGamesTypes), PlayerPrefs.GetString("CHID", "NULL"));
+        switch (CurrentCHID)
         {
             case MiniGamesTypes.PasswordBreaker:
                 CurrentPuzzle = PasswordBreakScene;
@@ -61,13 +77,16 @@ public class MiniGameHandler : MonoBehaviour
                 Debug.LogError("CHID has no actions to do");
                 break;
         }
-        Instantiate(CurrentScheme,CanvasGroup.transform);
+        Instantiate(CurrentScheme, CanvasGroup.transform);
     }
+
     public void GameHandler()
     {
+        StopAllCoroutines();
         StartCoroutine(LoadGame(CurrentPuzzle));
-        PlayerPrefs.SetString("CHID","NULL");
+        PlayerPrefs.SetString("CHID", "NULL");
     }
+
     private IEnumerator LoadGame(string SceneToLoad)
     {
         Dark.Dark();
@@ -78,6 +97,7 @@ public class MiniGameHandler : MonoBehaviour
         Dark.UnDark();
         SceneManager.LoadScene(SceneToLoad, LoadSceneMode.Additive);
     }
+
     public void UnLoadGame()
     {
         SceneManager.UnloadSceneAsync(CurrentPuzzle);
@@ -85,8 +105,13 @@ public class MiniGameHandler : MonoBehaviour
 
     public void ReturnToSchemeMenu()
     {
-        StartCoroutine(Return());
+        if (!busy)
+        {
+            busy = true;
+            StartCoroutine(Return());
+        }
     }
+
     public IEnumerator Return()
     {
         Dark.Dark();
@@ -96,5 +121,6 @@ public class MiniGameHandler : MonoBehaviour
         returnButton.SetActive(false);
         Dark.UnDark();
         UnLoadGame();
+        busy = false;
     }
 }

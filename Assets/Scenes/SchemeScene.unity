@@ -192,6 +192,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   isFadeOnAwake: 1
+  DisableAfterFade: 0
   delay: 0.25
 --- !u!1 &63587568
 GameObject:
@@ -1348,6 +1349,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FadeInCanvas
   isFadeOnAwake: 1
+  DisableAfterFade: 0
   delay: 0
 --- !u!114 &493595383
 MonoBehaviour:

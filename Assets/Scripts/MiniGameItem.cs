@@ -28,14 +28,19 @@ public class MiniGameItem : MonoBehaviour, IItem
 
     [SerializeField]
     private DialGiver Dial;
+
     private MiniGameHandler Handler;
     private bool IsInteracted;
 
     public void InteractWithItem()
     {
-        IsInteracted = !IsInteracted;
-        Camera.SetActive(IsInteracted);
-        StartCoroutine(Dialog());
+        if (!IsInteracted)
+        {
+            IsInteracted = true;
+            FindFirstObjectByType<ItemInteract>().enabled = false;
+            Camera.SetActive(true);
+            StartCoroutine(Dialog());
+        }
     }
 
     public IEnumerator Dialog()
@@ -68,5 +73,6 @@ public class MiniGameItem : MonoBehaviour, IItem
         Camera.SetActive(!DisableCameraAfterComplete);
         yield return new WaitUntil(() => SceneManager.loadedSceneCount.Equals(1));
         yield return new WaitForSeconds(1);
+        FindFirstObjectByType<ItemInteract>(FindObjectsInactive.Include).enabled = true;
     }
 }

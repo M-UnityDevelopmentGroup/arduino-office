@@ -4,16 +4,42 @@ using UnityEngine.Events;
 
 public class ItemEventExecuter : MonoBehaviour, IItem
 {
-    [SerializeField] private DarkDirector Dark;
-    [SerializeField] private GameObject Camera;
-    [SerializeField] private UnityEvent A;
-    [SerializeField] private float EventDuration;
-    [SerializeField] private float DelayBeforeEvent;
-    [SerializeField] private bool DoAnimation = true;
+    [SerializeField]
+    private DarkDirector Dark;
+
+    [SerializeField]
+    private GameObject Camera;
+
+    [SerializeField]
+    private UnityEvent A;
+
+    [SerializeField]
+    private float EventDuration;
+
+    [SerializeField]
+    private float DelayBeforeEvent;
+
+    [SerializeField]
+    private bool DoAnimation = true;
+
+    private BoxCollider Collider;
+    private bool busy;
+
+    private void Awake() => Collider = GetComponent<BoxCollider>();
+
     public void InteractWithItem()
     {
-        StartCoroutine(DoAnimation ? nameof(EventExecutionWithAnimation) : nameof(EventExecution));
+        StopAllCoroutines();
+        if (!busy)
+        {
+            busy = true;
+            Collider.enabled = false;
+            StartCoroutine(
+                DoAnimation ? nameof(EventExecutionWithAnimation) : nameof(EventExecution)
+            );
+        }
     }
+
     private IEnumerator EventExecutionWithAnimation()
     {
         Camera.SetActive(true);
@@ -25,6 +51,8 @@ public class ItemEventExecuter : MonoBehaviour, IItem
         Camera.SetActive(false);
         yield return new WaitForSeconds(DelayBeforeEvent - 1);
         Dark.UnDark();
+        Collider.enabled = true;
+        busy = false;
     }
 
     private IEnumerator EventExecution()
@@ -32,5 +60,7 @@ public class ItemEventExecuter : MonoBehaviour, IItem
         Camera.SetActive(true);
         A.Invoke();
         yield return 1;
+        Collider.enabled = true;
+        busy = false;
     }
 }

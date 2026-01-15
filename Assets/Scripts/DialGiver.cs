@@ -7,10 +7,16 @@ using UnityEngine;
 public class DialGiver : MonoBehaviour
 {
     [SerializeField]
-    private GameObject DialogPanel;
+    private Dial DialogPanel;
 
     [SerializeField]
     private TextAsset JsonToUse;
+
+    [SerializeField]
+    private float PitchMax = 1.2f;
+
+    [SerializeField]
+    private float PitchMin = 0.8f;
 
     [SerializeField]
     private AudioClip[] TextSoundsToUse;
@@ -23,17 +29,19 @@ public class DialGiver : MonoBehaviour
     public void GiveDial()
     {
         InputHandler.ToggleActionMap(InputHandler.Dialog);
-        DialogPanel.GetComponent<Dial>().JsonFileF = JsonToUse;
-        DialogPanel.GetComponent<Dial>().TextSoundF = TextSoundsToUse;
-        DialogPanel.SetActive(true);
-        StartCoroutine(DialogPanel.GetComponent<Dial>().Dialog());
+        DialogPanel.JsonFileF = JsonToUse;
+        DialogPanel.TextSoundF = TextSoundsToUse;
+        DialogPanel.PitchMinF = PitchMin;
+        DialogPanel.PitchMaxF = PitchMax;
+        DialogPanel.gameObject.SetActive(true);
+        StartCoroutine(DialogPanel.Dialog());
     }
 
     public IEnumerator StartDialAndWaitUntilEnd()
     {
         GiveDial();
-        yield return new WaitUntil(() => DialogPanel.GetComponent<Dial>().IsEndedF);
-        DialogPanel.GetComponent<Dial>().IsEndedF = false;
+        yield return new WaitUntil(() => DialogPanel.IsEndedF);
+        DialogPanel.IsEndedF = false;
         InputHandler.ToggleActionMap(InputHandler.Dialog);
         yield return true;
     }
