@@ -31,11 +31,10 @@ public class MiniGameHandler : MonoBehaviour
     private MiniGamesTypes CurrentCHID;
     private string CurrentPuzzle;
     public bool IsEnded;
-    const string PasswordBreakScene = "Puzzle1";
-    const string MorseCodeScene = "Puzzle2";
-    const string GarlandScene = "Puzzle3";
-    const string VaultScene = "Puzzle4";
-    const string DoorScene = "Puzzle5";
+    const string MorseCodeScene = "Puzzle1";
+    const string GarlandScene = "Puzzle2";
+    const string VaultScene = "Puzzle3";
+    const string DoorScene = "Puzzle4";
     private GameObject CurrentScheme;
     private bool busy;
 
@@ -45,30 +44,25 @@ public class MiniGameHandler : MonoBehaviour
             Enum.Parse(typeof(MiniGamesTypes), PlayerPrefs.GetString("CHID", "NULL"));
         switch (CurrentCHID)
         {
-            case MiniGamesTypes.PasswordBreaker:
-                CurrentPuzzle = PasswordBreakScene;
+            case MiniGamesTypes.MorseCode:
+                CurrentPuzzle = MorseCodeScene;
                 CurrentScheme = Schemes[0];
                 SchemeNameText.text = SchemeNames[0];
                 break;
-            case MiniGamesTypes.MorseCode:
-                CurrentPuzzle = MorseCodeScene;
+            case MiniGamesTypes.Garland:
+                CurrentPuzzle = GarlandScene;
                 CurrentScheme = Schemes[1];
                 SchemeNameText.text = SchemeNames[1];
                 break;
-            case MiniGamesTypes.Garland:
-                CurrentPuzzle = GarlandScene;
+            case MiniGamesTypes.VaultUnlock:
+                CurrentPuzzle = VaultScene;
                 CurrentScheme = Schemes[2];
                 SchemeNameText.text = SchemeNames[2];
                 break;
-            case MiniGamesTypes.VaultUnlock:
-                CurrentPuzzle = VaultScene;
-                CurrentScheme = Schemes[3];
-                SchemeNameText.text = SchemeNames[3];
-                break;
             case MiniGamesTypes.DoorUnlock:
                 CurrentPuzzle = DoorScene;
-                CurrentScheme = Schemes[4];
-                SchemeNameText.text = SchemeNames[4];
+                CurrentScheme = Schemes[3];
+                SchemeNameText.text = SchemeNames[3];
                 break;
             case MiniGamesTypes.NULL:
                 Debug.LogError("CHID is not defined in NPC");

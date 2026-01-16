@@ -2,7 +2,6 @@ namespace MiniGames
 {
     public enum MiniGamesTypes
     {
-        PasswordBreaker,
         NULL,
         MorseCode,
         Garland,
@@ -10,4 +9,3 @@ namespace MiniGames
         DoorUnlock,
     }
 }
-

@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using System.IO.Ports;
 using TMPro;
@@ -20,36 +21,39 @@ public class SerialSettings : MonoBehaviour
         _serialController.enabled = true;
     }
 
-    void Start()
+    private void Start()
     {
         _serialController = GetComponent<SerialController>();
         _serialController.enabled = false;
         _com = new SerialPort();
         _com.BaudRate = 9600;
-        foreach (string s in SerialPort.GetPortNames())
+        StartCoroutine(nameof(WaitUntilDevice));
+    }
+
+    private IEnumerator WaitUntilDevice()
+    {
+        while (availablePorts.Count.Equals(0))
         {
-            _com.Close();
-            _com.PortName = s;
-            try
+            foreach (string s in SerialPort.GetPortNames())
             {
-                _com.Open();
-                availablePorts.Add(s);
+                _com.Close();
+                _com.PortName = s;
+                try
+                {
+                    _com.Open();
+                    availablePorts.Add(s);
+                }
+                catch { }
+                availablePorts.Remove("/dev/ttyS0");
+                availablePorts.Remove("COM1");
             }
-            catch { }
+            if (availablePorts.Count.Equals(0))
+                yield return new WaitForSeconds(1);
+            else
+                break;
         }
-
-        if (availablePorts.Count.Equals(0))
-        {
-            availablePorts.Add("NONE");
-        }
-        else
-        {
-            availablePorts.Remove("/dev/ttyS0");
-            availablePorts.Remove("COM1");
-            _serialController.portName = availablePorts[0];
-            _serialController.enabled = true;
-        }
-
+        _serialController.portName = availablePorts[0];
+        _serialController.enabled = true;
         portDropdown.AddOptions(availablePorts);
         portDropdown = null;
     }
