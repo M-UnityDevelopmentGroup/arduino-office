@@ -161,7 +161,6 @@ GameObject:
   - component: {fileID: 4599116119187660154}
   - component: {fileID: 8973997465923393865}
   - component: {fileID: 456363448204170846}
-  - component: {fileID: 5643417249467530820}
   m_Layer: 7
   m_Name: SchemeName
   m_TagString: Untagged
@@ -287,19 +286,6 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
---- !u!114 &5643417249467530820
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3171247284977047080}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e620f6c2ab69c4843b65fd80ce438c00, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: MTPS::MTPS.TextPackTMPClient
-  Key: 
 --- !u!1 &4905587042639418019
 GameObject:
   m_ObjectHideFlags: 0
@@ -713,7 +699,7 @@ Canvas:
   m_GameObject: {fileID: 9206406592580663878}
   m_Enabled: 1
   serializedVersion: 3
-  m_RenderMode: 1
+  m_RenderMode: 0
   m_Camera: {fileID: 0}
   m_PlaneDistance: 10
   m_PixelPerfect: 0
@@ -877,6 +863,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   WaitStatusOnAwake: 0
+  ConnectMessage: Please connect Arduino
+  DisconnectMessage: Please disconnect Arduino
+  MessageText: {fileID: 456363448204170846}
 --- !u!114 &9077603737467062074
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -997,7 +986,8 @@ PrefabInstance:
       value: ArduinoBreadboard
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 5849660670325179175, guid: 34d35e1fec6a87684a692b2badbc1ccd, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 34d35e1fec6a87684a692b2badbc1ccd, type: 3}

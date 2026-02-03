@@ -6,7 +6,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
-public class MiniGameHandler : MonoBehaviour
+public class MiniGameHandler : MonoBehaviour, ITextPackCustomClient
 {
     [SerializeField]
     private CanvasGroup CanvasGroup;
@@ -28,6 +28,10 @@ public class MiniGameHandler : MonoBehaviour
 
     [SerializeField]
     private GameObject doneButton;
+
+    [SerializeField]
+    private ConnectAlert Alert;
+
     private MiniGamesTypes CurrentCHID;
     private string CurrentPuzzle;
     public bool IsEnded;
@@ -37,6 +41,8 @@ public class MiniGameHandler : MonoBehaviour
     const string DoorScene = "Puzzle4";
     private GameObject CurrentScheme;
     private bool busy;
+
+    public string[] GetKeys() => SchemeNames;
 
     private void Awake()
     {
@@ -89,6 +95,8 @@ public class MiniGameHandler : MonoBehaviour
         CanvasGroup.blocksRaycasts = false;
         CanvasGroup.interactable = false;
         Dark.UnDark();
+        //Alert.gameObject.SetActive(true);
+        //yield return Alert.WaitUntilConnectionChange(true, true);
         SceneManager.LoadScene(SceneToLoad, LoadSceneMode.Additive);
     }
 

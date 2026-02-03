@@ -1,15 +1,25 @@
 using DG.Tweening;
+using MTPS;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class MorseCodePuzzle : MonoBehaviour
+public class MorseCodePuzzle : MonoBehaviour, ITextPackCustomClient
 {
     [SerializeField]
     private TMP_Text inputText;
 
     [SerializeField]
     private TMP_Text resultText;
+
+    [SerializeField]
+    private string EnterSequenceMessage;
+
+    [SerializeField]
+    private string CorrectSequenceMessage;
+
+    [SerializeField]
+    private string IncorrectSequenceMessage;
 
     [SerializeField]
     private InputAction morseInput;
@@ -23,10 +33,15 @@ public class MorseCodePuzzle : MonoBehaviour
     private const float holdThreshold = 0.5f;
     private string inputSequence;
     private MiniGameHandler GameHandler;
+    private TextPackDirector textdirector;
     private bool gameActive = false;
+
+    public string[] GetKeys() =>
+        new string[] { CorrectSequenceMessage, IncorrectSequenceMessage, EnterSequenceMessage };
 
     private void Awake()
     {
+        textdirector = FindFirstObjectByType<TextPackDirector>();
         GameHandler = FindFirstObjectByType<MiniGameHandler>();
         Arduino = FindFirstObjectByType<SerialController>();
         morseInput = new InputAction("MorsePress", InputActionType.Button);
@@ -42,7 +57,7 @@ public class MorseCodePuzzle : MonoBehaviour
         gameActive = true;
         inputSequence = null;
         inputText.text = null;
-        resultText.text = "Начни вводить последовательность";
+        resultText.text = textdirector.GetKeyFromTextPack(EnterSequenceMessage);
         Arduino.SendSerialMessage($"M:{correctSequence}");
     }
 
@@ -76,7 +91,6 @@ public class MorseCodePuzzle : MonoBehaviour
             {
                 inputSequence += ".";
             }
-            //print(inputSequence);
             inputText.text = inputSequence;
             if (inputSequence.Length >= correctSequence.Length)
             {
@@ -89,7 +103,7 @@ public class MorseCodePuzzle : MonoBehaviour
     {
         if (inputSequence.Equals(correctSequence))
         {
-            resultText.text = "Правильная последовательность";
+            resultText.text = textdirector.GetKeyFromTextPack(CorrectSequenceMessage);
             gameActive = false;
             GameHandler.IsEnded = true;
         }

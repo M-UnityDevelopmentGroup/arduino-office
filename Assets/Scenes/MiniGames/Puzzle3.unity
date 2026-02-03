@@ -132,7 +132,6 @@ GameObject:
   - component: {fileID: 18628619}
   - component: {fileID: 18628618}
   - component: {fileID: 18628622}
-  - component: {fileID: 18628623}
   m_Layer: 7
   m_Name: Canvas
   m_TagString: Untagged
@@ -240,19 +239,6 @@ MonoBehaviour:
   infoText: {fileID: 1444523152}
   Click: {fileID: 8300000, guid: f390f38540bda0880816bc67bccbe240, type: 3}
   Combination: 050000000f00000008000000
---- !u!114 &18628623
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 18628617}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: abafb4911f178c129bfe80183842d6e9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  TextLocales: []
 --- !u!1 &65240402
 GameObject:
   m_ObjectHideFlags: 0

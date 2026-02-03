@@ -1028,6 +1028,7 @@ MonoBehaviour:
   Dark: {fileID: 676694098}
   returnButton: {fileID: 1388910301}
   doneButton: {fileID: 1305563020}
+  Alert: {fileID: 7933172397159673912}
   IsEnded: 0
 --- !u!1 &489103779
 GameObject:
@@ -2827,6 +2828,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 56cfdd141e534adac935d46b77479ce7, type: 3}
+--- !u!114 &7933172397159673912 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4469727515040239377, guid: 56cfdd141e534adac935d46b77479ce7, type: 3}
+  m_PrefabInstance: {fileID: 7933172397159673911}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 75679485bee9f6478a1fff4ec7da275a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

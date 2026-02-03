@@ -1,39 +1,62 @@
 using System.Collections;
+using MTPS;
+using TMPro;
 using UnityEngine;
 
-public class ConnectAlert : MonoBehaviour
+public class ConnectAlert : MonoBehaviour, ITextPackCustomClient
 {
-    private SerialController Serial;
-    private bool currentstatus;
-    private FadeInCanvas fade;
-
     [SerializeField]
     bool WaitStatusOnAwake;
 
-    private void Awake()
+    [SerializeField]
+    private string ConnectMessage;
+
+    [SerializeField]
+    private string DisconnectMessage;
+
+    [SerializeField]
+    private TMP_Text MessageText;
+
+    private SerialController Serial;
+    private bool currentstatus;
+    private bool isready;
+    private FadeInCanvas fade;
+    private TextPackDirector textdirector;
+
+    public string[] GetKeys() => new string[] { ConnectMessage, DisconnectMessage };
+
+    private void Start()
     {
+        textdirector = FindFirstObjectByType<TextPackDirector>();
         fade = GetComponent<FadeInCanvas>();
         Serial = FindFirstObjectByType<SerialController>();
         Serial.messageListener = gameObject;
         currentstatus = !WaitStatusOnAwake;
-        StartCoroutine(WaitUntilConnectionChange(WaitStatusOnAwake));
+        StartCoroutine(WaitUntilConnectionChange(WaitStatusOnAwake, false));
     }
 
-    private IEnumerator WaitUntilConnectionChange(bool status)
+    public IEnumerator WaitUntilConnectionChange(bool status, bool waituntilready)
     {
-        //fade.UnFade();
+        MessageText.text = textdirector.GetKeyFromTextPack(
+            status ? ConnectMessage : DisconnectMessage
+        );
         yield return new WaitWhile(() => !status.Equals(currentstatus));
+        yield return new WaitWhile(() => !isready.Equals(waituntilready));
         currentstatus = false;
+        Serial.messageListener = null;
         fade.Fade();
     }
 
     void OnMessageArrived(string msg)
     {
-        Debug.Log("Message arrived: " + msg);
+        if (msg.Equals("READY"))
+            isready = true;
     }
 
     void OnConnectionEvent(bool success)
     {
         currentstatus = success;
+        if (isready && !success)
+            isready = false;
     }
 }

@@ -454,7 +454,8 @@ PrefabInstance:
       value: AlertCanvas
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 6219380573750463800, guid: 56cfdd141e534adac935d46b77479ce7, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 56cfdd141e534adac935d46b77479ce7, type: 3}
@@ -1868,7 +1869,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 998796858}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e0ee315b271bf3d659d8c0e326a382f8, type: 3}
   m_Name: 
@@ -1885,7 +1886,6 @@ MonoBehaviour:
   Jsons:
   - {fileID: 4900000, guid: 8afec3c4f0ccf826bb44e88bee78a17f, type: 3}
   - {fileID: 4900000, guid: ddaeaef0fdb17cfd0b20f9c282dc260e, type: 3}
-  - {fileID: 4900000, guid: 85e94f17cbd69361996300d16046c7f6, type: 3}
   - {fileID: 4900000, guid: 9093960ab9e1179a1a105040173841fe, type: 3}
   - {fileID: 4900000, guid: 3f32af03384eacb61b2ab6b04800d77c, type: 3}
   - {fileID: 4900000, guid: 326497623905baa1d91058c49a153d36, type: 3}
@@ -1894,8 +1894,10 @@ MonoBehaviour:
   - {fileID: 4900000, guid: d9d8d476a0417bd649c63686c57054ea, type: 3}
   - {fileID: 4900000, guid: c665f65af811da07284d9d3020c40258, type: 3}
   - {fileID: 4900000, guid: cd531ed623074aafa98cf8d38857d2c6, type: 3}
+  - {fileID: 4900000, guid: 82d806618234b9ee6ac80be3491f180f, type: 3}
   DelayInSeconds: 1
   ExplicitKeys: []
+  DuplicateKeysForValues: 0
 --- !u!114 &998796870
 MonoBehaviour:
   m_ObjectHideFlags: 0

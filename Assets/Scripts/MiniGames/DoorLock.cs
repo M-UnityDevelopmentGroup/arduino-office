@@ -1,16 +1,28 @@
+using MTPS;
 using TMPro;
 using UnityEngine;
 
-public class DoorLock : MonoBehaviour
+public class DoorLock : MonoBehaviour, ITextPackCustomClient
 {
     [SerializeField]
     private TMP_Text infoText;
 
+    [SerializeField]
+    private string DoorUnlockedMessage;
+
+    [SerializeField]
+    private string UnlockDoorMessage;
+
     private MiniGameHandler GameHandler;
     private SerialController Arduino;
+    private TextPackDirector textdirector;
+
+    public string[] GetKeys() => new string[] { UnlockDoorMessage, DoorUnlockedMessage };
 
     private void Awake()
     {
+        textdirector = FindFirstObjectByType<TextPackDirector>();
+        infoText.text = textdirector.GetKeyFromTextPack(UnlockDoorMessage);
         GameHandler = FindFirstObjectByType<MiniGameHandler>();
         Arduino = FindFirstObjectByType<SerialController>();
         Arduino.SetTearDownFunction(ArduinoShutdown);
@@ -34,7 +46,7 @@ public class DoorLock : MonoBehaviour
     {
         if (result.Equals(1))
         {
-            infoText.text = "Дверь Открыта";
+            infoText.text = textdirector.GetKeyFromTextPack(DoorUnlockedMessage);
             GameHandler.IsEnded = true;
         }
     }

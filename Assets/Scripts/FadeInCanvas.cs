@@ -34,7 +34,10 @@ public class FadeInCanvas : MonoBehaviour
     public void Fade()
     {
         _canvasGroup.DOFade(0, 0.5f).SetEase(Ease.InOutCubic).onComplete = () =>
+        {
+            _canvasGroup.alpha = 1;
             gameObject.SetActive(!DisableAfterFade);
+        };
     }
 
     public void UnFade() => _canvasGroup.DOFade(1, 0.5f).SetEase(Ease.InOutCubic);
