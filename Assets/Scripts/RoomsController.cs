@@ -1,4 +1,5 @@
 using DG.Tweening;
+using MTPS;
 using TMPro;
 using UnityEngine;
 
@@ -21,16 +22,19 @@ public class RoomsController : MonoBehaviour
 
     [SerializeField]
     private TMP_Text RoomIDText;
+
     private int RowSize;
     private Room CurrentRoom;
     private int RoomXTempPosition;
     private int RoomZTempPosition;
     private int CurrentRoomXIndex;
     private int CurrentRoomZIndex;
+    private TextPackDirector textdirector;
 
     private void Awake()
     {
-        CurrentRoom = Rooms[0].GetComponent<Room>();
+        textdirector = FindFirstObjectByType<TextPackDirector>();
+        SetCurrentRoom(Rooms[0].GetComponent<Room>());
         foreach (GameObject RoomToPlace in Rooms)
         {
             RoomToPlace.transform.DOLocalMoveX(RoomXTempPosition, 0);
@@ -66,7 +70,7 @@ public class RoomsController : MonoBehaviour
     public void SetCurrentRoom(Room NewRoom)
     {
         CurrentRoom = NewRoom;
-        RoomIDText.text = CurrentRoom.FRoomID;
+        RoomIDText.text = textdirector.GetKeyFromTextPack(CurrentRoom.FRoomID);
     }
 
     public void ChangeRoomsZ(int Direction)
@@ -95,4 +99,3 @@ public class RoomsController : MonoBehaviour
     //    CurrentRoom = Physics.OverlapBox(Vector3.zero, Vector3.one*5, Quaternion.identity, RoomsMask)[0].GetComponent<Room>();
     //}
 }
-

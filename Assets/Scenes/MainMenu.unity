@@ -1893,8 +1893,8 @@ MonoBehaviour:
   - {fileID: 4900000, guid: eab477f8b1db81fcc84c5fba24692525, type: 3}
   - {fileID: 4900000, guid: d9d8d476a0417bd649c63686c57054ea, type: 3}
   - {fileID: 4900000, guid: c665f65af811da07284d9d3020c40258, type: 3}
-  - {fileID: 4900000, guid: cd531ed623074aafa98cf8d38857d2c6, type: 3}
-  - {fileID: 4900000, guid: 82d806618234b9ee6ac80be3491f180f, type: 3}
+  - {fileID: 4900000, guid: 0761fc7c32286762bae8035f6411ffdd, type: 3}
+  - {fileID: 4900000, guid: 3a1879f2923684a9f9614e506bb5b438, type: 3}
   DelayInSeconds: 1
   ExplicitKeys: []
   DuplicateKeysForValues: 0
@@ -2873,6 +2873,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1586810686}
     m_Modifications:
+    - target: {fileID: 983346224051453919, guid: 1c870b7e873b2ca0b8c7cd7ad343c632, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -8
+      objectReference: {fileID: 0}
     - target: {fileID: 2991027257722455003, guid: 1c870b7e873b2ca0b8c7cd7ad343c632, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5

@@ -1,7 +1,7 @@
 using DG.Tweening;
 using UnityEngine;
 
-public class Room : MonoBehaviour
+public class Room : MonoBehaviour, ITextPackCustomClient
 {
     [SerializeField]
     private string RoomID;
@@ -23,6 +23,8 @@ public class Room : MonoBehaviour
 
     [SerializeField]
     private float MoveOut = -4;
+
+    public string[] GetKeys() => new string[] { RoomID };
 
     public void ToogleRotateRoom()
     {
