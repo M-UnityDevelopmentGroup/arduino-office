@@ -1,7 +1,7 @@
 {
-    "Label": "Детектив",
+    "Label": "Detective",
     "Texts": [
-        "Открывается с помощью азбуки морзе? Интересно...",
-        "Нужен динамик для получения сигнала и кнопка чтобы поигровать его по её нажатию"
+        "Opens with Morse code? Interesting...",
+        "You need a speaker to receive the signal and a button to play it when pressed."
     ]
 }

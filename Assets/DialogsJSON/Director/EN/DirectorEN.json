@@ -1,10 +1,10 @@
 {
-    "Label": "Ярослава",
+    "Label": "Yaroslava",
     "Texts": [
-        "Здравствуйте, Детектив! Я рада, что Вы пришли.",
-        "В чём весь сыр-бор? Пропал Арсений, а он наш очень ценный сотрудник!",
-        "Я смотрела по камерам - он не выходил из офиса. Похоже он где-то спрятался… Но я не знаю зачем.",
-        "Весь первый этаж офиса в Вашем распоряжении, Детектив.",
-        "Но мне кажется что лучше сначала спросить у Михаила, он сейчас в кафетерии, и возможно он видел Арсения."
+        "Hello, Detective! I'm glad you came.",
+        "What's all the fuss about? Arseniy's gone missing, and he's a very valuable employee of ours!",
+        "I checked the cameras – he didn't leave the office. It looks like he's hiding somewhere... But I don't know why.",
+        "The entire first floor of the office is at your disposal, Detective.",
+        "But it seems to me that it would be better to first ask Mikhail, he is now in the cafeteria, and perhaps he saw Arseny."
     ]
 }
