@@ -1869,7 +1869,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 998796858}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e0ee315b271bf3d659d8c0e326a382f8, type: 3}
   m_Name: 
@@ -1884,10 +1884,11 @@ MonoBehaviour:
   - Puzzle5
   Prefabs: []
   Jsons:
-  - {fileID: 4900000, guid: 8afec3c4f0ccf826bb44e88bee78a17f, type: 3}
-  - {fileID: 4900000, guid: ddaeaef0fdb17cfd0b20f9c282dc260e, type: 3}
-  - {fileID: 4900000, guid: 9093960ab9e1179a1a105040173841fe, type: 3}
-  - {fileID: 4900000, guid: 3f32af03384eacb61b2ab6b04800d77c, type: 3}
+  - {fileID: 4900000, guid: 01d1ecb16b432b0349738c527b7d46d8, type: 3}
+  - {fileID: 4900000, guid: b3e8e8c7b625126e69bc09aaa4bd2a66, type: 3}
+  - {fileID: 4900000, guid: 83d0b4840559f2ba7897b1ae665903d5, type: 3}
+  - {fileID: 4900000, guid: fdcf65a60b206588cbf93813d738e33c, type: 3}
+  - {fileID: 4900000, guid: aa563187a7b10c3dbb779827bcdb124d, type: 3}
   - {fileID: 4900000, guid: 326497623905baa1d91058c49a153d36, type: 3}
   - {fileID: 4900000, guid: 57428468f3a4a7b07ab3bad2e7b2f5c2, type: 3}
   - {fileID: 4900000, guid: eab477f8b1db81fcc84c5fba24692525, type: 3}
@@ -1897,7 +1898,7 @@ MonoBehaviour:
   - {fileID: 4900000, guid: 3a1879f2923684a9f9614e506bb5b438, type: 3}
   DelayInSeconds: 1
   ExplicitKeys: []
-  DuplicateKeysForValues: 0
+  DuplicateKeysForValues: 1
 --- !u!114 &998796870
 MonoBehaviour:
   m_ObjectHideFlags: 0
