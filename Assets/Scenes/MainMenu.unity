@@ -1871,7 +1871,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 998796858}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e0ee315b271bf3d659d8c0e326a382f8, type: 3}
   m_Name: 
@@ -1883,7 +1883,6 @@ MonoBehaviour:
   - Puzzle2
   - Puzzle3
   - Puzzle4
-  - Puzzle5
   Prefabs: []
   Jsons:
   - {fileID: 4900000, guid: 01d1ecb16b432b0349738c527b7d46d8, type: 3}
@@ -1900,7 +1899,7 @@ MonoBehaviour:
   - {fileID: 4900000, guid: 3a1879f2923684a9f9614e506bb5b438, type: 3}
   DelayInSeconds: 1
   ExplicitKeys: []
-  DuplicateKeysForValues: 1
+  DuplicateKeysForValues: 0
 --- !u!114 &998796870
 MonoBehaviour:
   m_ObjectHideFlags: 0
