@@ -2,7 +2,7 @@ using MTPS;
 using TMPro;
 using UnityEngine;
 
-public class DoorLock : MonoBehaviour, ITextPackCustomClient
+public class DoorLock : MonoBehaviour, ITextPackClient
 {
     [SerializeField]
     private TMP_Text infoText;
@@ -18,6 +18,8 @@ public class DoorLock : MonoBehaviour, ITextPackCustomClient
     private TextPackDirector textdirector;
 
     public string[] GetKeys() => new string[] { UnlockDoorMessage, DoorUnlockedMessage };
+
+    public void TextPackUpdate() { }
 
     private void Awake()
     {

@@ -1,10 +1,10 @@
 {
-    "Label": "Yaroslava",
-    "Texts": [
-        "Hello, Detective! I'm glad you came.",
-        "What's all the fuss about? Arseniy's gone missing, and he's a very valuable employee of ours!",
-        "I checked the cameras – he didn't leave the office. It looks like he's hiding somewhere... But I don't know why.",
-        "The entire first floor of the office is at your disposal, Detective.",
-        "But it seems to me that it would be better to first ask Mikhail, he is now in the cafeteria, and perhaps he saw Arseny."
-    ]
+  "Label": "Yaroslava",
+  "Texts": [
+    "Hello, Detective! I'm glad you came.",
+    "What's all the fuss about? Arseny's gone missing, and he's a very valuable employee of ours!",
+    "I checked the cameras – he didn't leave the office. It looks like he's hiding somewhere... But I don't know why.",
+    "The entire first floor of the office is at your disposal, Detective.",
+    "But it seems to me that it would be better to first ask Mihail, he is now in the cafeteria, and perhaps he saw Arseny."
+  ]
 }

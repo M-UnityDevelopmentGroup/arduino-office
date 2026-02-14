@@ -3,7 +3,7 @@ using MTPS;
 using TMPro;
 using UnityEngine;
 
-public class ConnectAlert : MonoBehaviour, ITextPackCustomClient
+public class ConnectAlert : MonoBehaviour, ITextPackClient
 {
     [SerializeField]
     bool WaitStatusOnAwake;
@@ -34,6 +34,8 @@ public class ConnectAlert : MonoBehaviour, ITextPackCustomClient
         currentstatus = !WaitStatusOnAwake;
         StartCoroutine(WaitUntilConnectionChange(WaitStatusOnAwake, false));
     }
+
+    public void TextPackUpdate() { }
 
     public IEnumerator WaitUntilConnectionChange(bool status, bool waituntilready)
     {

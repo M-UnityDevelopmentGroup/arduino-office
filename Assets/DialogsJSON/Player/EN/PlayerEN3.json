@@ -1,6 +1,4 @@
 {
-    "Label": "Detective",
-    "Texts": [
-        "The lock on the safe looks like a potentiometer. Is that logical?"
-    ]
+  "Label": "Detective",
+  "Texts": ["The lock on the safe looks like a potentiometer, isn't it?"]
 }

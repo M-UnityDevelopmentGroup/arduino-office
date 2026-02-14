@@ -6,7 +6,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
-public class MiniGameHandler : MonoBehaviour, ITextPackCustomClient
+public class MiniGameHandler : MonoBehaviour, ITextPackClient
 {
     [SerializeField]
     private CanvasGroup CanvasGroup;
@@ -43,6 +43,8 @@ public class MiniGameHandler : MonoBehaviour, ITextPackCustomClient
     private bool busy;
 
     public string[] GetKeys() => SchemeNames;
+
+    public void TextPackUpdate() { }
 
     private void Awake()
     {

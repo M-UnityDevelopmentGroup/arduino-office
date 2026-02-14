@@ -14,7 +14,7 @@
       "dependencies": {
         "com.unity.nuget.newtonsoft-json": "3.2.2"
       },
-      "hash": "35bc9def3a50c6888d7ab16e91500883fe26c7fe"
+      "hash": "bc1e77736ee45829f0c359a2bb314eff4b086c8c"
     },
     "com.unity.2d.common": {
       "version": "11.0.1",

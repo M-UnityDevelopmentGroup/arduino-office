@@ -4,7 +4,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class MorseCodePuzzle : MonoBehaviour, ITextPackCustomClient
+public class MorseCodePuzzle : MonoBehaviour, ITextPackClient
 {
     [SerializeField]
     private TMP_Text inputText;
@@ -51,6 +51,8 @@ public class MorseCodePuzzle : MonoBehaviour, ITextPackCustomClient
         morseInput.Enable();
         //StartGame();
     }
+
+    public void TextPackUpdate() { }
 
     public void Start()
     {
@@ -109,7 +111,7 @@ public class MorseCodePuzzle : MonoBehaviour, ITextPackCustomClient
         }
         else
         {
-            resultText.text = "Неверная последовательность";
+            resultText.text = textdirector.GetKeyFromTextPack(IncorrectSequenceMessage);
             resultText.transform.DOShakePosition(2, 5, 10);
             inputSequence = "";
             inputText.text = "";

@@ -9,9 +9,6 @@ public class Menu : MonoBehaviour
     private DarkDirector dark;
 
     [SerializeField]
-    private Transform room;
-
-    [SerializeField]
     private RectTransform menuPanel;
 
     [SerializeField]
@@ -21,8 +18,6 @@ public class Menu : MonoBehaviour
     private GameObject MTPSPanel;
     private RectTransform _tempStartPanel;
     private RectTransform _tempExitPanel;
-
-    private void Update() => room.Rotate(Vector3.up * (Time.deltaTime * 15));
 
     public void StartGame() => StartCoroutine(Dark(false));
 

@@ -18,12 +18,14 @@ public class NPCDirector : MonoBehaviour, IItem
     private DialGiver DialGiver;
     private Collider NPCCollider;
     private RoomsController Room;
+    private ItemInteract Interact;
 
     private void Start()
     {
         DialGiver = GetComponent<DialGiver>();
         NPCCollider = GetComponent<Collider>();
         Room = FindFirstObjectByType<RoomsController>();
+        Interact = FindFirstObjectByType<ItemInteract>();
     }
 
     public void InteractWithItem()
@@ -36,17 +38,19 @@ public class NPCDirector : MonoBehaviour, IItem
 
     public IEnumerator Dialog()
     {
+        Interact.enabled = false;
         Room.SetRoomRotation(false);
         Camera.SetActive(true);
-        if (!NPCCollider.Equals(null))
+        if (NPCCollider != null)
             NPCCollider.enabled = false;
         InputHandler.ToggleActionMap(InputHandler.Dialog);
         yield return new WaitForSeconds(1);
         yield return StartCoroutine(DialGiver.StartDialAndWaitUntilEnd());
         Camera.SetActive(false);
-        if (!NPCCollider.Equals(null))
+        if (NPCCollider != null)
             NPCCollider.enabled = true;
         InputHandler.ToggleActionMap(InputHandler.Player);
         OnDialogEnd.Invoke();
+        Interact.enabled = true;
     }
 }
