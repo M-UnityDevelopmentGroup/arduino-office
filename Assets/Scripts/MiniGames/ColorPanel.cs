@@ -12,7 +12,8 @@ public class ColorPanel : MonoBehaviour
     private MiniGameHandler GameHandler;
     private SerialController Arduino;
     private int CurrentButton = 0;
-    private bool IsStarted;
+
+    //private bool IsStarted;
     private string TempMessage;
 
     private void Awake()
@@ -25,7 +26,7 @@ public class ColorPanel : MonoBehaviour
 
     private void Update()
     {
-        if (GameHandler.IsEnded || !IsStarted)
+        if (GameHandler.IsEnded) // || !IsStarted)
             return;
         Arduino.SendSerialMessage($"B:{LEDPins[CurrentButton]}");
         TempMessage = Arduino.ReadSerialMessage();
@@ -36,7 +37,7 @@ public class ColorPanel : MonoBehaviour
         catch (Exception) { }
     }
 
-    public void StartGame() => IsStarted = true;
+    //public void StartGame() => IsStarted = true;
 
     public void CheckStep(string result)
     {
