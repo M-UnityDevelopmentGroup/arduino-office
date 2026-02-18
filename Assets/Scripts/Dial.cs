@@ -1,6 +1,7 @@
 using System.Collections;
 using DG.Tweening;
 using Game.Input;
+using MTPS;
 using TMPro;
 using Unity.Burst;
 using UnityEngine;
@@ -58,18 +59,21 @@ public class Dial : MonoBehaviour
         get => IsEnded;
         set => IsEnded = value;
     }
+    private TextPackDirector textDirector;
+
+    private void Awake() => textDirector = GameObject.FindFirstObjectByType<TextPackDirector>();
 
     public IEnumerator Dialog()
     {
         DialogPart = Dialogs.CreateFromJSON(JsonFile.text);
         DialogText.text = null;
-        LabelText.text = DialogPart.Label;
+        LabelText.text = textDirector.GetKeyFromTextPack(DialogPart.Label);
         RotateButton.interactable = false;
         yield return new WaitForSeconds(0.5f);
         foreach (string TextPart in DialogPart.Texts)
         {
             DialogText.text = null;
-            foreach (char a in TextPart)
+            foreach (char a in textDirector.GetKeyFromTextPack(TextPart))
             {
                 AudioSource.pitch = Random.Range(PitchMin, PitchMax);
                 AudioSource.PlayOneShot(TextSound[Random.Range(0, TextSound.Length - 1)]);

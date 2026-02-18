@@ -70,7 +70,10 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 62f8454aa428ee6ae84e75058e9636ec, type: 2}
+  - {fileID: 2100000, guid: 4239ae26cf1de7b589a14eebf0d1c1b2, type: 2}
+  - {fileID: 2100000, guid: 4239ae26cf1de7b589a14eebf0d1c1b2, type: 2}
+  - {fileID: 2100000, guid: 4239ae26cf1de7b589a14eebf0d1c1b2, type: 2}
+  - {fileID: 2100000, guid: 4239ae26cf1de7b589a14eebf0d1c1b2, type: 2}
   - {fileID: 2100000, guid: 4239ae26cf1de7b589a14eebf0d1c1b2, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
@@ -93,6 +96,7 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!1 &7484403567112716172
 GameObject:
@@ -192,6 +196,7 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!114 &8160956436116188913
 MonoBehaviour:
