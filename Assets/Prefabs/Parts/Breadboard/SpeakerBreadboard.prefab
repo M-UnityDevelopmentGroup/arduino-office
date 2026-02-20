@@ -36,8 +36,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -0.5, y: -1.5}
-  m_SizeDelta: {x: -5, y: 5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 4, y: 4}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &8528511949279322501
 CanvasRenderer:
@@ -76,7 +76,7 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 3
+  m_PixelsPerUnitMultiplier: 0.01
 --- !u!114 &69213074723228098
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -145,13 +145,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 16e2aa9ccfbc8c2229310608ae65c84a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  infoTitle: LED
-  infoDescription: "\u041C\u0438\u043A\u0440\u043E\u043A\u043E\u043D\u0442\u0440\u043E\u043B\u043B\u0435\u0440,
-    \u043F\u0440\u0435\u0434\u043D\u0430\u0437\u043D\u0430\u0447\u0435\u043D\u043D\u044B\u0439
-    \u0434\u043B\u044F \u043E\u0431\u0443\u0447\u0435\u043D\u0438\u044F, \u043F\u0440\u043E\u0442\u043E\u0442\u0438\u043F\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u044F
-    \u0438 \u0441\u043E\u0437\u0434\u0430\u043D\u0438\u044F \u0432\u0441\u0442\u0440\u0430\u0438\u0432\u0430\u0435\u043C\u044B\u0445
-    \u044D\u043B\u0435\u043A\u0442\u0440\u043E\u043D\u043D\u044B\u0445 \u0443\u0441\u0442\u0440\u043E\u0439\u0441\u0442\u0432."
-  infoModel: {fileID: 7484403567112716172, guid: 08753e89747eec8a3801819d4790019d, type: 3}
+  infoTitle: Speaker
+  infoDescription: "\u0411\u043B\u0430\u0433\u043E\u0434\u0430\u0440\u044F \u0435\u043C\u0443
+    \u0412\u044B \u0441\u043C\u043E\u0436\u0435\u0442\u0435 \u0443\u0441\u043B\u044B\u0448\u0430\u0442\u044C
+    \u0410\u0437\u0431\u0443\u043A\u0443 \u041C\u043E\u0440\u0437\u0435 \u0434\u043B\u044F
+    \u043E\u0442\u043A\u0440\u044B\u0442\u0438\u044F \u0434\u0432\u0435\u0440\u0438
+    \u043D\u0430 \u0447\u0435\u0440\u0434\u0430\u043A.\n\n\u041A\u0430\u043A \u043F\u043E\u0434\u043B\u044E\u0447\u0438\u0442\u044C
+    \u043A Arduino:\n+ -> 9 \n\u2013 -> GND"
+  infoModel: {fileID: 7484403567112716172, guid: bfe6c34eee3a7d232824f3f13195be46, type: 3}
 --- !u!1 &8891959461190485152
 GameObject:
   m_ObjectHideFlags: 0
@@ -164,7 +165,7 @@ GameObject:
   - component: {fileID: 5803979815107820269}
   - component: {fileID: 2304213889706618716}
   m_Layer: 0
-  m_Name: LEDYellowBreadboard
+  m_Name: SpeakerBreadboard
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -188,7 +189,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 34, y: 96}
+  m_SizeDelta: {x: 47.5, y: 64}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5803979815107820269
 CanvasRenderer:
@@ -218,7 +219,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 3286163911610860551, guid: 71107e8e26f489c42ac78c6ea2921b46, type: 3}
+  m_Sprite: {fileID: 3286163911610860551, guid: 7bdac5f29975188e396cf6eb7fd9d8d7, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1

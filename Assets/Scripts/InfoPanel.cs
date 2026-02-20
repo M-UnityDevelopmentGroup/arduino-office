@@ -1,4 +1,5 @@
 using System.Collections;
+using MTPS;
 using TMPro;
 using UnityEngine;
 
@@ -16,6 +17,10 @@ public class InfoPanel : MonoBehaviour
     public TMP_Text InfoText => infoText;
     public TMP_Text TitleText => titleText;
 
+    private TextPackDirector textdirector;
+
+    private void Awake() => textdirector = FindFirstObjectByType<TextPackDirector>();
+
     public void CloseInfoPanel()
     {
         GetComponent<FadeInCanvas>().Fade();
@@ -23,11 +28,16 @@ public class InfoPanel : MonoBehaviour
         StartCoroutine(nameof(Wait));
     }
 
+    public void OpenInfoPanel(GameObject infoModel, string infoDescription, string infoTitle)
+    {
+        Instantiate(infoModel, Model.transform);
+        infoText.text = textdirector.GetKeyFromTextPack(infoDescription);
+        titleText.text = textdirector.GetKeyFromTextPack(infoTitle);
+    }
+
     private IEnumerator Wait()
     {
-        yield return new WaitForSeconds(0.5f);
+        yield return new WaitForSeconds(0.4f);
         Destroy(model.GetComponentInChildren<ScaleFade>().gameObject);
-        gameObject.SetActive(false);
     }
 }
-

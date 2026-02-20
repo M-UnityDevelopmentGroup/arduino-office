@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class InfoHandler : MonoBehaviour
+public class InfoHandler : MonoBehaviour, ITextPackClient
 {
     private InfoPanel _infoPanel;
 
@@ -14,6 +14,10 @@ public class InfoHandler : MonoBehaviour
     [SerializeField]
     private GameObject infoModel;
 
+    public string[] GetKeys() => new string[] { infoTitle, infoDescription };
+
+    public void TextPackUpdate() { }
+
     private void Awake()
     {
         _infoPanel = FindFirstObjectByType<InfoPanel>(FindObjectsInactive.Include);
@@ -21,9 +25,7 @@ public class InfoHandler : MonoBehaviour
 
     public void ShowInfoPanel()
     {
-        Instantiate(infoModel, _infoPanel.Model.transform);
-        _infoPanel.InfoText.text = infoDescription;
-        _infoPanel.TitleText.text = infoTitle;
         _infoPanel.gameObject.SetActive(true);
+        _infoPanel.OpenInfoPanel(infoModel, infoDescription, infoTitle);
     }
 }

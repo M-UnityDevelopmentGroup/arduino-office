@@ -1654,7 +1654,7 @@ GameObject:
   - component: {fileID: 998796869}
   - component: {fileID: 998796870}
   m_Layer: 0
-  m_Name: '[InputHandler]'
+  m_Name: '[TheHandler]'
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1885,7 +1885,16 @@ MonoBehaviour:
   - Puzzle2
   - Puzzle3
   - Puzzle4
-  Prefabs: []
+  Prefabs:
+  - {fileID: 3019698787456159243, guid: 1c870b7e873b2ca0b8c7cd7ad343c632, type: 3}
+  - {fileID: 8891959461190485152, guid: 34d35e1fec6a87684a692b2badbc1ccd, type: 3}
+  - {fileID: 7616345886082481550, guid: 78d7e697bb6c0694582b011d1aef356b, type: 3}
+  - {fileID: 8891959461190485152, guid: f2e021d2b265b4d81adb5abdd6388351, type: 3}
+  - {fileID: 8891959461190485152, guid: d95bbce38cca54e708f3cc0eb1324469, type: 3}
+  - {fileID: 4076676622311204742, guid: e9bbed4757c2c7f1bb192719ca391a60, type: 3}
+  - {fileID: 8891959461190485152, guid: 491da8ce73cb9e9e89629cffa6d51f97, type: 3}
+  - {fileID: 6325149579734125940, guid: 56ac3a704143cb36e9e8d29934b3e076, type: 3}
+  - {fileID: 8891959461190485152, guid: 7250a59b3bc83c6f48abad3bcf9d2162, type: 3}
   Jsons:
   - {fileID: 4900000, guid: 01d1ecb16b432b0349738c527b7d46d8, type: 3}
   - {fileID: 4900000, guid: b3e8e8c7b625126e69bc09aaa4bd2a66, type: 3}
@@ -4458,9 +4467,7 @@ MonoBehaviour:
       Enabled: 1
       Input:
         InputAction: {fileID: -5630151704836100654, guid: 1d6e640e716dc4ff6989b73d02023f2b, type: 3}
-        Gain: 1
-        LegacyInput: 
-        LegacyGain: 1
+        Gain: 0.5
         CancelDeltaTime: 0
       InputValue: 0
       Driver:
@@ -4471,9 +4478,7 @@ MonoBehaviour:
       Enabled: 1
       Input:
         InputAction: {fileID: -5630151704836100654, guid: 1d6e640e716dc4ff6989b73d02023f2b, type: 3}
-        Gain: -1
-        LegacyInput: 
-        LegacyGain: 1
+        Gain: -0.5
         CancelDeltaTime: 0
       InputValue: 0
       Driver:
@@ -4566,7 +4571,7 @@ MonoBehaviour:
   TiltAxis:
     Value: 0
     Center: 0
-    Range: {x: -50, y: 10}
+    Range: {x: -30, y: 10}
     Wrap: 0
     Recentering:
       Enabled: 1
