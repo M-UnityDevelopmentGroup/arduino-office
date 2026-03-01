@@ -12,6 +12,9 @@ public class MiniGameItem : MonoBehaviour, IItem
     private GameObject Camera;
 
     [SerializeField]
+    private ProximityPromptDirector ProximityPrompt;
+
+    [SerializeField]
     private bool DisableCameraAfterComplete = true;
 
     [SerializeField]
@@ -41,6 +44,18 @@ public class MiniGameItem : MonoBehaviour, IItem
             Camera.SetActive(true);
             StartCoroutine(Dialog());
         }
+    }
+
+    public void EncounterWithItem()
+    {
+        if (ProximityPrompt != null)
+            ProximityPrompt.Enable();
+    }
+
+    public void BreakUpWithItem()
+    {
+        if (ProximityPrompt != null)
+            ProximityPrompt.Disable();
     }
 
     public IEnumerator Dialog()

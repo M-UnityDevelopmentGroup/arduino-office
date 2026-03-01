@@ -11,6 +11,9 @@ public class NPCDirector : MonoBehaviour, IItem
     private GameObject Camera;
 
     [SerializeField]
+    private ProximityPromptDirector ProximityPrompt;
+
+    [SerializeField]
     private UnityEvent OnDialogEnd;
 
     [SerializeField]
@@ -32,6 +35,18 @@ public class NPCDirector : MonoBehaviour, IItem
     {
         if (TriggerOnClick)
             StartCoroutine(Dialog());
+    }
+
+    public void EncounterWithItem()
+    {
+        if (ProximityPrompt != null)
+            ProximityPrompt.Enable();
+    }
+
+    public void BreakUpWithItem()
+    {
+        if (ProximityPrompt != null)
+            ProximityPrompt.Disable();
     }
 
     public void ManualInteractWithItem() => StartCoroutine(Dialog());

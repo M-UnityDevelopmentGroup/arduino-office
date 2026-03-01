@@ -8,12 +8,12 @@ TagManager:
   - Default
   - TransparentFX
   - Ignore Raycast
-  - Room
+  - Prox
   - Water
   - UI
   - Item
   - MiniGame
-  - 
+  - Room
   - 
   - 
   - 
@@ -46,6 +46,9 @@ TagManager:
     locked: 0
   - name: Mini Game
     uniqueID: 1606111531
+    locked: 0
+  - name: Prox
+    uniqueID: 1907652449
     locked: 0
   m_RenderingLayers:
   - Default

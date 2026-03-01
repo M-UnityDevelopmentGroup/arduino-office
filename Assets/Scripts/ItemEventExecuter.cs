@@ -11,6 +11,9 @@ public class ItemEventExecuter : MonoBehaviour, IItem
     private GameObject Camera;
 
     [SerializeField]
+    private ProximityPromptDirector ProximityPrompt;
+
+    [SerializeField]
     private UnityEvent A;
 
     [SerializeField]
@@ -38,6 +41,18 @@ public class ItemEventExecuter : MonoBehaviour, IItem
                 DoAnimation ? nameof(EventExecutionWithAnimation) : nameof(EventExecution)
             );
         }
+    }
+
+    public void EncounterWithItem()
+    {
+        if (ProximityPrompt != null)
+            ProximityPrompt.Enable();
+    }
+
+    public void BreakUpWithItem()
+    {
+        if (ProximityPrompt != null)
+            ProximityPrompt.Disable();
     }
 
     private IEnumerator EventExecutionWithAnimation()
