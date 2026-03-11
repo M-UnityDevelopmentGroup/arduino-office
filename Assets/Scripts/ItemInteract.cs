@@ -41,7 +41,6 @@ public class ItemInteract : MonoBehaviour
                 if (currentItem != null)
                     currentItem.BreakUpWithItem();
                 currentItem = It;
-                print("Encounter");
                 It.EncounterWithItem();
             }
         }

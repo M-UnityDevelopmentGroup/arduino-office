@@ -11,6 +11,11 @@ public class ItemEventExecuter : MonoBehaviour, IItem
     private GameObject Camera;
 
     [SerializeField]
+    private string ProximityTag = "ProximityCamera";
+
+    private GameObject ProximityCamera;
+
+    [SerializeField]
     private ProximityPromptDirector ProximityPrompt;
 
     [SerializeField]
@@ -28,7 +33,11 @@ public class ItemEventExecuter : MonoBehaviour, IItem
     private BoxCollider Collider;
     private bool busy;
 
-    private void Awake() => Collider = GetComponent<BoxCollider>();
+    private void Awake()
+    {
+        ProximityCamera = GameObject.FindWithTag(ProximityTag);
+        Collider = GetComponent<BoxCollider>();
+    }
 
     public void InteractWithItem()
     {
@@ -61,6 +70,7 @@ public class ItemEventExecuter : MonoBehaviour, IItem
         yield return new WaitForSeconds(DelayBeforeEvent);
         Dark.Dark();
         yield return new WaitForSeconds(0.5f);
+        ProximityCamera.SetActive(false);
         A.Invoke();
         yield return new WaitForSeconds(EventDuration);
         Camera.SetActive(false);
@@ -68,6 +78,8 @@ public class ItemEventExecuter : MonoBehaviour, IItem
         Dark.UnDark();
         Collider.enabled = true;
         busy = false;
+        yield return new WaitForSeconds(0.5f);
+        ProximityCamera.SetActive(true);
     }
 
     private IEnumerator EventExecution()

@@ -6,7 +6,10 @@ using UnityEngine;
 public class ProximityPromptDirector : MonoBehaviour
 {
     private RectTransform ProximityPanel;
-    private double pos = 0;
+
+    [SerializeField]
+    private float AnimationDuration = 1;
+
     private Canvas Canvas;
     private bool IsRunning = false;
     public bool IsRunningF
@@ -25,16 +28,10 @@ public class ProximityPromptDirector : MonoBehaviour
         if (IsRunning)
             return;
         IsRunning = true;
-        pos = 0;
-        DOTween
-            .To(() => pos, x => pos = x, 2, 1)
-            .OnUpdate(() =>
-            {
-                ProximityPanel.offsetMin = new Vector2((float)-pos, ProximityPanel.offsetMin.y);
-            })
+        ProximityPanel
+            .DOScale(1, AnimationDuration)
             .OnComplete(() =>
             {
-                ProximityPanel.offsetMin = new Vector2(-2, ProximityPanel.offsetMin.y);
                 IsRunning = false;
             })
             .SetEase(Ease.InOutCubic);
@@ -42,18 +39,7 @@ public class ProximityPromptDirector : MonoBehaviour
 
     public void Disable()
     {
-        pos = 2;
-        DOTween
-            .To(() => pos, x => pos = x, 0, 1)
-            .OnUpdate(() =>
-            {
-                ProximityPanel.offsetMin = new Vector2((float)-pos, ProximityPanel.offsetMin.y);
-            })
-            .OnComplete(() =>
-            {
-                ProximityPanel.offsetMin = new Vector2(0, ProximityPanel.offsetMin.y);
-            })
-            .SetEase(Ease.InOutCubic);
+        ProximityPanel.DOScale(0, AnimationDuration).SetEase(Ease.InOutCubic);
         IsRunning = false;
     }
 }
