@@ -1,33 +1,50 @@
+using DG.Tweening;
 using UnityEngine;
 
 public class RainbowAnimation : MonoBehaviour
 {
     [SerializeField]
-    private float ampl = 1f;
+    private float Amplitude = 0.1f;
 
     [SerializeField]
-    private float spd = 1f;
+    private float Speed = 2f;
 
     [SerializeField]
+    private Ease CloseEase = Ease.InOutCubic;
+
+    [SerializeField]
+    private float CloseDuration = 3f;
+
     private float pos;
-
     private float elptim;
-
     private Vector3 poscng;
+    private bool run = true;
 
-    private void Awake()
-    {
-        pos = transform.position.y;
-    }
+    private void Awake() => pos = transform.localPosition.y;
 
     private void FixedUpdate()
     {
+        if (run)
+            Animate();
+    }
+
+    private void Animate()
+    {
         poscng.Set(
-            transform.position.x,
-            ampl * Mathf.Sin(spd * elptim) + pos,
-            transform.position.z
+            transform.localPosition.x,
+            Amplitude * Mathf.Sin(Speed * elptim) + pos,
+            transform.localPosition.z
         );
-        transform.position = poscng;
+        transform.localPosition = poscng;
         elptim += Time.deltaTime;
+    }
+
+    public void Remove()
+    {
+        run = false;
+        transform
+            .DOMoveY(-5, CloseDuration)
+            .SetEase(CloseEase)
+            .OnComplete(() => Destroy(gameObject));
     }
 }

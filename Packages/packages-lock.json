@@ -8,7 +8,7 @@
       "hash": "d5c6de9a8308cca0732946505fb71d17e1bb6930"
     },
     "com.munity.mtps": {
-      "version": "https://github.com/M-UnityGameDevelopmentTeam/com.unity.mtps.git",
+      "version": "https://github.com/M-UnityDevelopmentGroup/com.munity.mtps.git",
       "depth": 0,
       "source": "git",
       "dependencies": {

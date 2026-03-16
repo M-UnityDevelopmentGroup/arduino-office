@@ -24,8 +24,8 @@
   "Arseny? Hm... I don't remember him coming into the cafeteria lately, and I come here often.": "Арсений? Хм… Я не помню, чтобы он в последнее время заходил в кафетерий, а я тут часто бываю.",
   "But the last time he was in the pantry, look there.": "Но в последний раз он был в кладовой, посмотри там.",
   "Arseny": "Арсений",
-  "I... quit and took a job with our competitor because you pay low wages and don't give vacations! It's impossible to work like that!": "",
-  "And then I was immediately given the task of \"punish\" my former employer. So I thought it would be a great revenge...": "",
+  "I... quit and took a job with our competitor because you pay low wages and don't give vacations! It's impossible to work like that!": "Я… Уволился и устроился на работу к нашему конкуренту, потому что ты платишь маленькие зарплаты и не даёшь отпуска! Так невозможно работать!",
+  "And then I was immediately given the task of \"punish\" my former employer. So I thought it would be a great revenge...": "А еще мне сразу дали задание \"насолить\" своей бывшей работодательнице. Вот я и подумал, что это будет отличная месть…",
   "Pantry": "Кладовая",
   "Attic": "Чердак",
   "Exit": "Выйти",
@@ -53,5 +53,8 @@
   "Wrong Sequence!": "Неправильная Последовательность!",
   "Enter the sequence": "Введите последовательность",
   "Hallway": "Прихожая",
-  "RFID Scanner": "RFID-сканер"
+  "RFID Scanner": "RFID-сканер",
+  "Go through the door": "Пройти через дверь",
+  "Talk": "Поговорить",
+  "Open the safe": "Открыть сейф"
 }

@@ -1,7 +1,7 @@
 {
   "dependencies": {
     "ardity": "https://github.com/dwilches/Ardity.git?path=UnityProject/Assets/Ardity",
-    "com.munity.mtps": "https://github.com/M-UnityGameDevelopmentTeam/com.unity.mtps.git",
+    "com.munity.mtps": "https://github.com/M-UnityDevelopmentGroup/com.munity.mtps.git",
     "com.unity.2d.sprite": "1.0.0",
     "com.unity.2d.spriteshape": "13.0.0",
     "com.unity.ai.navigation": "2.0.10",
