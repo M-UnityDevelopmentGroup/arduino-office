@@ -54,6 +54,11 @@
   "Enter the sequence": "Введите последовательность",
   "Hallway": "Прихожая",
   "RFID Scanner": "RFID-сканер",
+  "Breadboard": "Макетная Плата",
+  "Button": "Кнопка",
+  "Potentiometer": "Потенциометр",
+  "LED": "Светодиод",
+  "Speaker": "Динамик",
   "Go through the door": "Пройти через дверь",
   "Talk": "Поговорить",
   "Open the safe": "Открыть сейф"

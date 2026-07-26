@@ -31,6 +31,12 @@ public class NPCDirector : MonoBehaviour, IItem
         Interact = FindFirstObjectByType<ItemInteract>();
     }
 
+    public void ClearEvent()
+    {
+        OnDialogEnd.RemoveAllListeners();
+        OnDialogEnd = null;
+    }
+
     public void InteractWithItem()
     {
         if (TriggerOnClick)

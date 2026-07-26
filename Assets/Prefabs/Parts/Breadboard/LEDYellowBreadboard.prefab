@@ -90,7 +90,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8891959461190485152, guid: d95bbce38cca54e708f3cc0eb1324469, type: 3}
       propertyPath: m_Name
-      value: LEDRedBreadboard (1) Variant
+      value: LEDYellowBreadboard
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

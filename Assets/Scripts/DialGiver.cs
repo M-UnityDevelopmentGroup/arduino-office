@@ -26,6 +26,11 @@ public class DialGiver : MonoBehaviour
         //DialogPanel = //GameObject.Find("Systems").GetComponent<GameObjectFinder>().FoundDisabledObjectsF[0];
     }
 
+    public void SetDial(TextAsset Json)
+    {
+        JsonToUse = Json;
+    }
+
     public void GiveDial()
     {
         InputHandler.ToggleActionMap(InputHandler.Dialog);
