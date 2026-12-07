@@ -18,6 +18,9 @@ public class NPCDirector : MonoBehaviour, IItem
 
     [SerializeField]
     private bool TriggerOnClick = true;
+
+    [SerializeField]
+    private bool EnableInteractOnEnd = true;
     private DialGiver DialGiver;
     private Collider NPCCollider;
     private RoomsController Room;
@@ -27,8 +30,8 @@ public class NPCDirector : MonoBehaviour, IItem
     {
         DialGiver = GetComponent<DialGiver>();
         NPCCollider = GetComponent<Collider>();
-        Room = FindFirstObjectByType<RoomsController>();
-        Interact = FindFirstObjectByType<ItemInteract>();
+        Room = FindAnyObjectByType<RoomsController>();
+        Interact = FindAnyObjectByType<ItemInteract>();
     }
 
     public void ClearEvent()
@@ -55,11 +58,15 @@ public class NPCDirector : MonoBehaviour, IItem
             ProximityPrompt.Disable();
     }
 
-    public void ManualInteractWithItem() => StartCoroutine(Dialog());
-
-    public IEnumerator Dialog()
+    public void ManualInteractWithItem(bool EnableInteract = true)
     {
-        Interact.enabled = false;
+        EnableInteractOnEnd = EnableInteract;
+        StartCoroutine(Dialog(EnableInteractOnEnd && EnableInteract));
+    }
+
+    public IEnumerator Dialog(bool EnableInteract = true)
+    {
+        Interact.gameObject.SetActive(false);
         Room.SetRoomRotation(false);
         Camera.SetActive(true);
         if (NPCCollider != null)
@@ -71,7 +78,8 @@ public class NPCDirector : MonoBehaviour, IItem
         if (NPCCollider != null)
             NPCCollider.enabled = true;
         InputHandler.ToggleActionMap(InputHandler.Player);
-        OnDialogEnd.Invoke();
-        Interact.enabled = true;
+        if (OnDialogEnd != null)
+            OnDialogEnd.Invoke();
+        Interact.gameObject.SetActive(EnableInteract);
     }
 }

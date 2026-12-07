@@ -18,14 +18,14 @@ public class ItemInteract : MonoBehaviour
         MousePosition = CameraForInteract.ScreenToWorldPoint(Mouse.current.position.ReadValue());
         Debug.DrawRay(
             MousePosition,
-            transform.TransformDirection(Vector3.forward),
+            CameraForInteract.transform.TransformDirection(Vector3.forward),
             Color.green,
             10000
         );
         if (
             Physics.Raycast(
                 MousePosition,
-                transform.TransformDirection(Vector3.forward),
+                CameraForInteract.transform.TransformDirection(Vector3.forward),
                 out hit,
                 Mathf.Infinity
             ) && hit.collider.TryGetComponent(out IItem It)
